@@ -1,5 +1,5 @@
 // Offline-first service worker. Page: network first with a short wait, then the saved copy (fast start). Other files: saved copy, refreshed in the background.
-var CACHE = 'class-calendar-v35-fresh-first';
+var CACHE = 'class-calendar-v37-fresh-first';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'favicon-64.png', 'badge-logo.png', 'splash-192.png', 'splash-512.png', 'loading-logo.png'];
 
 self.addEventListener('install', function (e) {
