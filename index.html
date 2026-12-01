@@ -63,7 +63,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .add:hover{background:rgba(111,130,168,.15);color:var(--slate-deep)}
 
 .cls{border-radius:10px;padding:8px 10px;color:var(--ink)}
-.cls .c{font-weight:700;font-size:14px}
+.cls .c{font-weight:700;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.ccode{font-size:.74em;font-weight:600;opacity:.7;white-space:nowrap}
 .cls .t,.cls .p{font-size:12px;color:#44526E}
 .cls{position:relative;overflow:visible;padding-right:34px}
 .cls{overflow:visible}
@@ -943,7 +944,7 @@ body{touch-action:pan-y pinch-zoom}
 .ms-opt[aria-checked="true"] .ck svg{opacity:1;transform:none}
 
 /* ===== admin controls: apply-to switch + floating undo ===== */
-.adminbar{position:fixed;left:14px;bottom:14px;z-index:26;display:flex;align-items:center;gap:8px}
+.adminbar{position:fixed;right:14px;bottom:78px;z-index:26;display:flex;align-items:center;gap:8px}
 .adminbar[hidden]{display:none}
 .admin-seg{display:flex;padding:3px;gap:2px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-brd);box-shadow:var(--hi),0 8px 22px rgba(20,30,60,.16);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
 .admin-seg button{padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
@@ -956,40 +957,38 @@ body.scope-all .admin-seg{border-color:#E9B96A}
 .ev.shared .ty::after{content:" \00b7  Shared";font-weight:600;opacity:.7}
 body.widget-mode .adminbar{display:none}
 
-/* ===== updates from the admin: red dots + sheet + left floating button ===== */
-.cls,.ev,.day-h{position:relative}
-.gdot{position:absolute;z-index:5;width:24px;height:24px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
-.gdot::after{content:"";width:10px;height:10px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 4px rgba(229,72,77,.28)}
-.cls .gdot{right:36px;top:6px}
-.ev .gdot{right:30px;top:5px}
-.day-h .gdot{right:10px;top:50%;margin-top:-12px}
-@media (max-width:720px){.ev .gdot{right:38px}}
-.gfab{position:fixed;left:14px;bottom:14px;z-index:26;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;background:var(--glass-2);border:1px solid var(--glass-brd);box-shadow:var(--hi),0 8px 22px rgba(20,30,60,.16);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
-.gfab[hidden]{display:none}
-.gfab svg{width:20px;height:20px}
-.gcount{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#E5484D;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--page)}
-.gcount[hidden]{display:none}
-body.widget-mode .gfab{display:none}
-#gDialog{width:min(480px,94vw);max-height:86vh}
-.gwrap{padding:16px;max-height:86vh;overflow:auto}
-.gbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.gbar h2{margin:0;font-size:17px}
-.gclose{width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
-.gent{margin-top:10px;padding:12px;border-radius:14px;background:var(--btn);border:1px solid var(--glass-brd)}
-.gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.gh b{font-size:13.5px}
-.gchip{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#1B2A41;white-space:nowrap}
-.gnew{background:#F6B9BD}.gseen{background:#BEE6DD}.grev{background:#F7CF8B}
-.gdiff div{margin-top:7px;font-size:12.5px;line-height:1.5}
-.gdiff span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.gbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.gbtns .btn{padding:8px 12px;font-size:12.5px}
+/* ===== BLACK theme: pure black + glass (html gets data-theme=dark AND data-black) ===== */
+:root[data-theme="dark"][data-black]{--ink:#F2F2F2;--muted:#9C9CA0;--page:#000;--panel:#0A0A0A;--band:#0D0D0D;--mint:#1F4D47;--slate:#48484D;--slate-deep:#DADADD;--teal:#3FB9A6;--today:#0D1D1A;--rose:#E0607A;--line:#242424;
+  --glass:rgba(255,255,255,.05);--glass-2:rgba(8,8,8,.9);--glass-brd:rgba(255,255,255,.24);--btn:rgba(255,255,255,.08);
+  --hi:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.04);--sh:0 10px 32px rgba(0,0,0,.7);
+  --edge:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.06) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.22));--sheen:rgba(255,255,255,.1)}
+html[data-black],html[data-black] body{background:#000}
+:root[data-theme="dark"][data-black] body::before{background:radial-gradient(circle at 12% 12%,rgba(63,185,166,.55) 0,transparent 40%),radial-gradient(circle at 90% 25%,rgba(255,255,255,.2) 0,transparent 38%),radial-gradient(circle at 70% 100%,rgba(255,255,255,.12) 0,transparent 42%);opacity:.16}
+:root[data-theme="dark"][data-black] body:not(.widget-mode) .top{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 60%),rgba(0,0,0,.45)}
+:root[data-theme="dark"][data-black] .card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 60%),rgba(0,0,0,.88);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+:root[data-theme="dark"][data-black] .side .card.now{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(63,185,166,.14) 60%),rgba(0,0,0,.88)}
+:root[data-theme="dark"][data-black]:not(#g) .day{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.015) 58%,rgba(255,255,255,.05)),rgba(0,0,0,.9);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 32px rgba(0,0,0,.6)}
+:root[data-theme="dark"][data-black]:not(#g) .day.today{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(63,185,166,.16) 58%,rgba(255,255,255,.04)),rgba(0,0,0,.9)}
+:root[data-theme="dark"][data-black]:not(#g) .day-h{background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.03)),rgba(58,58,62,.55);border-bottom:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
+:root[data-theme="dark"][data-black]:not(#g) .day.today .day-h{background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.03)),rgba(36,140,125,.6)}
+:root[data-theme="dark"][data-black] .btn,:root[data-theme="dark"][data-black] .seg,:root[data-theme="dark"][data-black] .card .btn,:root[data-theme="dark"][data-black] .actions .btn,:root[data-theme="dark"][data-black] .stat{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16)}
+:root[data-theme="dark"][data-black] .btn.primary,:root[data-theme="dark"][data-black] .actions .btn.primary,:root[data-theme="dark"][data-black] .seg button[aria-pressed="true"]{background:linear-gradient(145deg,color-mix(in srgb,var(--teal) 42%,#000),color-mix(in srgb,var(--teal) 16%,#000));border:1px solid color-mix(in srgb,var(--teal) 70%,#000);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px rgba(0,0,0,.5)}
+:root[data-theme="dark"][data-black] input[type=text],:root[data-theme="dark"][data-black] input[type=date],:root[data-theme="dark"][data-black] input[type=time],:root[data-theme="dark"][data-black] select,:root[data-theme="dark"][data-black] textarea{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:var(--ink)}
+:root[data-theme="dark"][data-black] dialog{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.01) 60%),rgba(6,6,6,.94);border:1px solid rgba(255,255,255,.22);color:var(--ink)}
+:root[data-theme="dark"][data-black] .menu-fab{background:rgba(255,255,255,.08)}
+:root[data-theme="dark"][data-black] .badge{background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.22)}
+:root[data-theme="dark"][data-black] #loader{background:radial-gradient(60% 50% at 15% 8%,rgba(63,185,166,.22),transparent 65%),rgba(0,0,0,.92)}
+:root[data-theme="dark"][data-black] .ms-glass{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 55%,rgba(255,255,255,.06)),rgba(0,0,0,.6);border-color:rgba(255,255,255,.22)}
+:root[data-theme="dark"][data-black] .ms-opt{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+:root[data-theme="dark"][data-black]:not(#g) .btn.primary,:root[data-theme="dark"][data-black]:not(#g) .actions .btn.primary,:root[data-theme="dark"][data-black]:not(#g) .seg button[aria-pressed="true"]{background:linear-gradient(145deg,color-mix(in srgb,var(--teal) 42%,#000),color-mix(in srgb,var(--teal) 16%,#000));border:1px solid color-mix(in srgb,var(--teal) 70%,#000);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px rgba(0,0,0,.5)}
+:root[data-theme="dark"][data-black]:not(#g) .seg button[aria-pressed="true"]{background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06))}
+#themeBtn .tv{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
 </style>
 </head>
 <body>
 <div id="loader" role="status" aria-label="Loading"><img data-src="loading-logo.png" alt="Class Calendar" width="340" height="340"><div class="ld-bar"></div></div>
 <script>(function(){var d=document.getElementById('loader');if(!d)return;
-try{if(localStorage.getItem('akib-calendar-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}
+try{var th=localStorage.getItem('akib-calendar-theme');if(th==='dark'||th==='black')document.documentElement.setAttribute('data-theme','dark');if(th==='black')document.documentElement.setAttribute('data-black','1')}catch(e){}
 var standalone=false;try{standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true}catch(e){}
 /* installed app: the phone already shows the logo splash, so skip a second logo screen */
 if(standalone){d.parentNode.removeChild(d);return}
@@ -1021,7 +1020,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
 <div class="menu-backdrop" id="menuBackdrop"></div>
 <nav class="quick-menu" id="quickMenu" aria-label="Calendar settings">
   <div class="menu-heading">Appearance</div>
-  <button class="menu-item" id="themeBtn" type="button" role="switch" aria-checked="false"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="ml"><span id="themeLabel">Dark mode</span></span><span class="sw" aria-hidden="true"></span></button>
+  <button class="menu-item" id="themeBtn" type="button"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="ml"><span id="themeLabel">Theme</span></span><span class="tv" id="themeVal">Light</span></button>
   <button class="menu-item" id="widgetBtn" type="button"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><rect x="12" y="11" width="6" height="5" rx="1.2"/></svg></span><span class="ml"><span id="widgetLabel">Widget view</span></span></button>
   <button class="menu-item" id="searchToggle" type="button"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></span><span class="ml">Search events</span></button>
   <div class="menu-heading">Show on calendar</div>
@@ -1102,15 +1101,6 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     <aside class="side" id="side"></aside>
   </section>
 </main>
-<button type="button" class="gfab" id="gFab" hidden aria-label="Updates from the admin" title="Updates from the admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span class="gcount" id="gCount" hidden>0</span></button>
-<dialog id="gDialog" aria-labelledby="gTitle">
-  <div class="gwrap">
-    <div class="gbar"><h2 id="gTitle">Updates from the admin</h2><button type="button" class="gclose" id="gClose" aria-label="Close">&times;</button></div>
-    <p class="hint" id="gHint"></p>
-    <div id="gList"></div>
-    <div class="actions" id="gBulk"></div>
-  </div>
-</dialog>
 <div class="adminbar" id="adminBar" hidden>
   <div class="admin-seg" role="group" aria-label="Apply changes to">
     <button type="button" data-scope="me" aria-pressed="true">Only me</button>
@@ -1246,6 +1236,23 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     'Hum 2201':'#F4C9D6','CE 2214':'#CDE7C8','CE 2220':'#E6D8C3','CE 2252':'#D3D9E3','CE 2202':'#C7CEF0'
   };
   var COURSES = Object.keys(COURSE_COLOR);
+  var COURSE_NAME = {
+    'CE 2201':'Numerical Methods & Computer Programming',
+    'CE 2202':'Numerical Methods & Computer Programming Sessional',
+    'CE 2203':'Engineering Geology and Geomorphology',
+    'CE 2213':'Mechanics of Materials-II',
+    'CE 2214':'Mechanics of Materials Sessional',
+    'CE 2220':'Details of Estimating',
+    'CE 2252':'Planning, Architecture and Engineering Systems',
+    'Math 2201':'Mathematics-IV',
+    'Hum 2201':'Accounting & Economics',
+    'Hum 2203':'Principles of Management'
+  };
+  function cname(code) { var n = COURSE_NAME[code]; return n ? n + ' (' + code + ')' : String(code == null ? '' : code); }
+  function chtml(code) {
+    var n = COURSE_NAME[code], c = String(code == null ? '' : code).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return n ? n.replace(/&/g,'&amp;').replace(/</g,'&lt;') + ' <span class="ccode">(' + c + ')</span>' : c;
+  }
   // JS getDay(): 6 Sat, 0 Sun, 1 Mon, 2 Tue, 3 Wed.  [firstPeriod, lastPeriod, course, teacher]
   var ROUTINE = {
     6: [[1,3,'CE 2252','MNB/MAW/SH'],[5,5,'Hum 2201','KF'],[6,6,'CE 2213','MZI']],
@@ -1286,8 +1293,6 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
       vacations: Array.isArray(o.vacations) ? o.vacations : [], cfg: typeof o.cfg === 'string' ? o.cfg : null};
   }
   try { var gRaw = localStorage.getItem(GKEY); if (gRaw) G = normG(JSON.parse(gRaw)); } catch (e) {}
-  var GE = G;                         // what this person actually sees (G minus updates they went back on)
-  var gHaveBase = !!gRaw;
   function sameCfg(a, b) { return JSON.stringify([a.routine, a.periods, a.room]) === JSON.stringify([b.routine, b.periods, b.room]); }
   function getCfg() { return {start: ROUTINE_START, room: ROOM, periods: PERIOD, routine: ROUTINE}; }
   function applyCfg(c, own) {
@@ -1298,13 +1303,13 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     CFG_OWN = !!own;
     if (!CFG_OWN) {
       c = JSON.parse(JSON.stringify(DEFAULT_CFG));
-      if (GE.cfg) { try { var gc = JSON.parse(GE.cfg); if (gc && gc.routine && Array.isArray(gc.periods)) c = gc; } catch (e) {} }
+      if (G.cfg) { try { var gc = JSON.parse(G.cfg); if (gc && gc.routine && Array.isArray(gc.periods)) c = gc; } catch (e) {} }
     }
     var old = COURSE_COLOR, cc = {};
     ROUTINE_START = '2026-11-22'; ROOM = c.room || ROOM; PERIOD = c.periods; ROUTINE = c.routine;
     function add(code) { if (code && !cc[code]) cc[code] = old[code] || PALETTE[Object.keys(cc).length % PALETTE.length]; }
     Object.keys(ROUTINE).forEach(function (d) { ROUTINE[d].forEach(function (r) { add(r[2]); }); });
-    ((state && state.events) || []).concat(GE.events || []).forEach(function (e) { add(e.course); });
+    ((state && state.events) || []).concat(G.events || []).forEach(function (e) { add(e.course); });
     COURSE_COLOR = cc; COURSES = Object.keys(cc);
   }
 
@@ -1329,16 +1334,16 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function typeOf(id) { return TYPES.filter(function (t) { return t.id === id; })[0] || TYPES[TYPES.length - 1]; }
   function isVacation(key) {
-    return ((state && state.vacations) || []).concat(GE.vacations || []).some(function(v){ return key >= v.start && key <= v.end; });
+    return ((state && state.vacations) || []).concat(G.vacations || []).some(function(v){ return key >= v.start && key <= v.end; });
   }
   function overrideFor(key, only) {
     var has = Object.prototype.hasOwnProperty;
     if (only !== 'g' && state && state.classOverrides && has.call(state.classOverrides, key)) return state.classOverrides[key];
-    if (GE.classOverrides && has.call(GE.classOverrides, key)) return GE.classOverrides[key];
+    if (G.classOverrides && has.call(G.classOverrides, key)) return G.classOverrides[key];
     return null;
   }
   function gEvents() {
-    return (GE.events || []).map(function (e) { var c = Object.assign({}, e); c._g = true; c.done = !!(state && state.gDone && state.gDone[e.id]); return c; });
+    return (G.events || []).map(function (e) { var c = Object.assign({}, e); c._g = true; c.done = !!(state && state.gDone && state.gDone[e.id]); return c; });
   }
   function allEvents() { return state.events.concat(gEvents()); }
   function classesFor(d, only) {
@@ -1362,10 +1367,10 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
       var raw = localStorage.getItem(KEY);
       if (raw) {
         var o = JSON.parse(raw);
-        if (o && Array.isArray(o.events)) return {events: o.events, showClasses: o.showClasses !== false, cfg: o.cfg, cfgOwn: o.cfgOwn, gDone: o.gDone || {}, gLog: o.gLog || [], panels: o.panels, classOverrides: o.classOverrides || {}, vacations: o.vacations || []};
+        if (o && Array.isArray(o.events)) return {events: o.events, showClasses: o.showClasses !== false, cfg: o.cfg, cfgOwn: o.cfgOwn, gDone: o.gDone || {}, panels: o.panels, classOverrides: o.classOverrides || {}, vacations: o.vacations || []};
       }
     } catch (e) {}
-    return {events: [], showClasses: true, classOverrides: {}, vacations: [], gDone: {}, gLog: []};
+    return {events: [], showClasses: true, classOverrides: {}, vacations: [], gDone: {}};
   }
   var PENDKEY = KEY + '-pending';
   window.calendarPending = {
@@ -1391,7 +1396,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   function save(noUndo) {
     try { nQueueSync(); } catch (e) {}
     if (window.calendarCloudActive) { try { localStorage.setItem(PENDKEY, String(Date.now()) + '-' + Math.random().toString(36).slice(2, 6)); } catch (e) {} }
-    var payload = {events: state.events, showClasses: state.showClasses, cfg: JSON.stringify(getCfg()), cfgOwn: CFG_OWN, gDone: state.gDone || {}, gLog: state.gLog || [], panels: state.panels, classOverrides: state.classOverrides, vacations: state.vacations};
+    var payload = {events: state.events, showClasses: state.showClasses, cfg: JSON.stringify(getCfg()), cfgOwn: CFG_OWN, gDone: state.gDone || {}, panels: state.panels, classOverrides: state.classOverrides, vacations: state.vacations};
     try { localStorage.setItem(KEY, JSON.stringify(payload)); }
     catch (e) { toast('Could not save in this browser. Use Save backup.'); }
     if (window.calendarCloudSave) window.calendarCloudSave(payload);
@@ -1399,168 +1404,18 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   }
   window.calToast = toast;
   window.getGlobalData = function () { return G; };
-  /* ---------- updates from the admin, shown to everyone else ---------- */
-  function jparse(x) { try { return JSON.parse(x); } catch (e) { return null; } }
-  function gLog() { return (state && state.gLog) || []; }
-  function cfgOf(g) { try { if (g && g.cfg) return JSON.parse(g.cfg); } catch (e) {} return JSON.parse(JSON.stringify(DEFAULT_CFG)); }
-  function dayLabel(d) { var t = parse(d); return SHORT[t.getDay()] + ' ' + t.getDate() + ' ' + MON[t.getMonth()]; }
-  function recomputeGE() {
-    var rev = isAdmin ? [] : gLog().filter(function (e) { return e.status === 'reverted'; });
-    if (!rev.length) { GE = G; return; }
-    var g = JSON.parse(JSON.stringify(G)), cfg = null;
-    rev.forEach(function (e) {
-      var k = e.key, v = k.slice(3), pv = jparse(e.p);
-      if (k.indexOf('ov:') === 0) { if (pv == null) delete g.classOverrides[v]; else g.classOverrides[v] = pv; }
-      else if (k.indexOf('vac:') === 0) { g.vacations = g.vacations.filter(function (x) { return x.start + '|' + x.end !== v; }); if (pv) g.vacations.push(pv); }
-      else if (k.indexOf('ev:') === 0) { g.events = g.events.filter(function (x) { return x.id !== v; }); if (pv) g.events.push(pv); }
-      else if (k.indexOf('rt:') === 0) {
-        if (!cfg) cfg = cfgOf(g);
-        if (v === 'room') cfg.room = pv; else if (v === 'periods') cfg.periods = pv;
-        else if (pv && pv.length) cfg.routine[v] = pv; else delete cfg.routine[v];
-      }
-    });
-    if (cfg) g.cfg = JSON.stringify(cfg);
-    GE = g;
-  }
-  function pruneLog() {
-    if (!state || !state.gLog) return;
-    var now = Date.now();
-    state.gLog = state.gLog.filter(function (e) { return !(e.status === 'seen' && now - e.at > 30 * 864e5); });
-  }
-  function diffG(a, b) {
-    var out = [], m, ks = {};
-    Object.keys(a.classOverrides).concat(Object.keys(b.classOverrides)).forEach(function (d) { ks[d] = 1; });
-    Object.keys(ks).sort().forEach(function (d) {
-      var p = a.classOverrides[d] === undefined ? null : a.classOverrides[d], n = b.classOverrides[d] === undefined ? null : b.classOverrides[d];
-      if (JSON.stringify(p) !== JSON.stringify(n)) out.push({key: 'ov:' + d, prev: p, next: n, label: 'Class update \u00b7 ' + dayLabel(d)});
-    });
-    m = {};
-    a.vacations.forEach(function (v) { m[v.start + '|' + v.end] = {p: v, n: null}; });
-    b.vacations.forEach(function (v) { var sg = v.start + '|' + v.end; if (m[sg]) m[sg].n = v; else m[sg] = {p: null, n: v}; });
-    Object.keys(m).forEach(function (sg) {
-      var x = m[sg]; if (x.p && x.n) return;
-      var v = x.n || x.p;
-      out.push({key: 'vac:' + sg, prev: x.p, next: x.n, label: (x.n ? 'Vacation added \u00b7 ' : 'Vacation removed \u00b7 ') + vacLabel(v.start) + (v.end !== v.start ? ' \u2013 ' + vacLabel(v.end) : '')});
-    });
-    m = {};
-    a.events.forEach(function (e) { m[e.id] = {p: e, n: null}; });
-    b.events.forEach(function (e) { if (m[e.id]) m[e.id].n = e; else m[e.id] = {p: null, n: e}; });
-    Object.keys(m).forEach(function (id) {
-      var x = m[id]; if (JSON.stringify(x.p) === JSON.stringify(x.n)) return;
-      var e = x.n || x.p;
-      out.push({key: 'ev:' + id, prev: x.p, next: x.n, label: (!x.p ? 'New item \u00b7 ' : !x.n ? 'Item removed \u00b7 ' : 'Item changed \u00b7 ') + e.title});
-    });
-    if (!CFG_OWN) {
-      var ca = cfgOf(a), cb = cfgOf(b); ks = {};
-      Object.keys(ca.routine).concat(Object.keys(cb.routine)).forEach(function (d) { ks[d] = 1; });
-      Object.keys(ks).forEach(function (d) {
-        var p = ca.routine[d] || null, n = cb.routine[d] || null;
-        if (JSON.stringify(p) !== JSON.stringify(n)) out.push({key: 'rt:' + d, prev: p, next: n, label: 'Weekly routine \u00b7 ' + DAYS[+d]});
-      });
-      if (ca.room !== cb.room) out.push({key: 'rt:room', prev: ca.room, next: cb.room, label: 'Weekly routine \u00b7 Room'});
-      if (JSON.stringify(ca.periods) !== JSON.stringify(cb.periods)) out.push({key: 'rt:periods', prev: ca.periods, next: cb.periods, label: 'Weekly routine \u00b7 Period times'});
-    }
-    return out;
-  }
-  function logChanges(chs) {
-    var list = state.gLog = state.gLog || [], added = 0, now = Date.now();
-    chs.forEach(function (ch) {
-      var p = JSON.stringify(ch.prev), n = JSON.stringify(ch.next), ix = -1;
-      list.forEach(function (e, i) { if (e.key === ch.key) ix = i; });
-      var ex = ix >= 0 ? list[ix] : null;
-      if (ex && ex.n === n) return;
-      if (ex && ex.status === 'new') { ex.n = n; ex.label = ch.label; ex.at = now; if (ex.p === ex.n) list.splice(ix, 1); added++; return; }
-      var base = (ex && ex.status === 'reverted') ? ex.p : p;
-      if (ex) list.splice(ix, 1);
-      list.push({id: uid(), key: ch.key, label: ch.label, p: base, n: n, at: now, status: 'new'});
-      added++;
-    });
-    return added;
-  }
   window.applyGlobalData = function (data) {
-    var nxt = normG(data), added = 0;
-    if (!isAdmin && gHaveBase) added = logChanges(diffG(G, nxt));
-    gHaveBase = true;
-    G = nxt;
+    G = normG(data);
     try { localStorage.setItem(GKEY, JSON.stringify(G)); } catch (e) {}
-    pruneLog(); recomputeGE(); applyCfg(getCfg(), CFG_OWN); fillCourses();
-    if (added) { save(true); toast('The admin updated something. Tap the red dot to see what changed.'); }
+    applyCfg(getCfg(), CFG_OWN); fillCourses();
     lastSnap = snap(); render();
-    if (!$('gDialog').open) { /* nothing */ } else renderG();
     try { nQueueSync(); } catch (e) {}
   };
   window.setCalendarAdmin = function (flag) {
     isAdmin = !!flag; if (!isAdmin) scope = 'me';
-    if (isAdmin && state && state.gLog && state.gLog.length) { state.gLog = []; save(true); }
-    recomputeGE(); applyCfg(getCfg(), CFG_OWN); fillCourses();
     var bar = $('adminBar'); if (bar) bar.hidden = !isAdmin;
-    paintScope(); updateUndoBtn(); render();
+    paintScope(); updateUndoBtn();
   };
-  /* red dots + the "what changed" sheet */
-  function newLog() { return isAdmin ? [] : gLog().filter(function (e) { return e.status === 'new'; }); }
-  function dotHtml(ids) { return ids.length ? '<button type="button" class="gdot" data-gdot="' + ids.join(',') + '" aria-label="Updated by the admin. Tap to see what changed"></button>' : ''; }
-  function entriesForDay(k) {
-    return newLog().filter(function (e) {
-      if (e.key === 'ov:' + k) return true;
-      if (e.key.indexOf('vac:') === 0) { var r = e.key.slice(4).split('|'); return k >= r[0] && k <= r[1]; }
-      return false;
-    }).map(function (e) { return e.id; });
-  }
-  function entriesForEvent(id) { return newLog().filter(function (e) { return e.key === 'ev:' + id; }).map(function (e) { return e.id; }); }
-  function ckey(code, st, en, tc) { return code + '|' + st + '|' + en + '|' + tc; }
-  function setOfOv(list, k) {
-    var o = {}, d = parse(k);
-    (list || (ROUTINE[d.getDay()] || []).map(function (r) { return {code: r[2], teacher: r[3], start: PERIOD[r[0]][0], end: PERIOD[r[1]][1]}; })).forEach(function (c) { o[ckey(c.code, c.start, c.end, c.teacher)] = 1; });
-    return o;
-  }
-  function setOfRt(list) { var o = {}; (list || []).forEach(function (r) { if (PERIOD[r[0]] && PERIOD[r[1]]) o[ckey(r[2], PERIOD[r[0]][0], PERIOD[r[1]][1], r[3])] = 1; }); return o; }
-  function entriesForClass(k, c) {
-    var key = ckey(c.code, c.start, c.end, c.teacher), dow = parse(k).getDay(), out = [];
-    newLog().forEach(function (e) {
-      if (e.key === 'ov:' + k) { if (setOfOv(jparse(e.n), k)[key] && !setOfOv(jparse(e.p), k)[key]) out.push(e.id); }
-      else if (e.key === 'rt:' + dow && !overrideFor(k)) { if (setOfRt(jparse(e.n))[key] && !setOfRt(jparse(e.p))[key]) out.push(e.id); }
-    });
-    return out;
-  }
-  function fmtCls(c) { return esc(c.code) + ' \u00b7 ' + fmtTime(c.start) + '\u2013' + fmtTime(c.end) + (c.teacher ? ' \u00b7 ' + esc(c.teacher) : ''); }
-  function describeVal(e, raw) {
-    var v = jparse(raw), k = e.key;
-    if (k.indexOf('ov:') === 0) return v === null ? 'Normal weekly routine' : (v.length ? v.map(fmtCls).join('<br>') : 'No classes');
-    if (k.indexOf('vac:') === 0) return v ? 'Vacation' : 'No vacation';
-    if (k.indexOf('ev:') === 0) return !v ? 'Not there' : esc(typeOf(v.type).label) + ' \u00b7 ' + esc(v.title) + ' \u00b7 ' + dayLabel(v.date) + (v.time ? ' \u00b7 ' + esc(fmtClock(v.time)) : '');
-    if (k === 'rt:room') return 'Room ' + esc(v);
-    if (k === 'rt:periods') return (v || []).slice(1).map(function (q, i) { return (i + 1) + ': ' + fmtTime(q[0]) + '\u2013' + fmtTime(q[1]); }).join('<br>');
-    if (!v || !v.length) return 'No classes';
-    return v.map(function (r) { return esc(r[2]) + ' \u00b7 ' + (PERIOD[r[0]] && PERIOD[r[1]] ? fmtTime(PERIOD[r[0]][0]) + '\u2013' + fmtTime(PERIOD[r[1]][1]) : 'period ' + r[0] + '\u2013' + r[1]) + (r[3] ? ' \u00b7 ' + esc(r[3]) : ''); }).join('<br>');
-  }
-  var gShow = null;
-  function renderG() {
-    var list = gLog().slice().sort(function (a, b) { return ((b.status === 'new') - (a.status === 'new')) || (b.at - a.at); });
-    if (gShow) list = list.filter(function (e) { return gShow.indexOf(e.id) >= 0; });
-    $('gTitle').textContent = gShow ? 'What changed' : 'Updates from the admin';
-    $('gHint').textContent = gShow ? '' : 'Go back to your previous version of any update, or keep it.';
-    $('gList').innerHTML = list.map(function (e) {
-      var chip = e.status === 'new' ? ['New', 'gnew'] : e.status === 'seen' ? ['Updated', 'gseen'] : ['Went back', 'grev'];
-      var id = ' data-gid="' + esc(e.id) + '"';
-      var btns = e.status === 'reverted' ? '<button type="button" class="btn primary" data-gact="use"' + id + '>Use updated</button>'
-        : '<button type="button" class="btn" data-gact="back"' + id + '>Go back to my previous</button>' + (e.status === 'new' ? '<button type="button" class="btn primary" data-gact="off"' + id + '>Turn off sign</button>' : '');
-      return '<div class="gent"><div class="gh"><b>' + esc(e.label) + '</b><i class="gchip ' + chip[1] + '">' + chip[0] + '</i></div>' +
-        '<div class="gdiff"><div><span>Before</span>' + describeVal(e, e.p) + '</div><div><span>Now</span>' + describeVal(e, e.n) + '</div></div><div class="gbtns">' + btns + '</div></div>';
-    }).join('') || '<p class="hint">No updates.</p>';
-    var hasNew = gLog().some(function (e) { return e.status === 'new'; }), hasSeen = gLog().some(function (e) { return e.status === 'seen'; });
-    $('gBulk').innerHTML = gShow ? '' : (hasNew ? '<button type="button" class="btn" data-gbulk="off">Turn off all signs</button>' : '') + (hasSeen ? '<button type="button" class="btn" data-gbulk="clear">Clear list</button>' : '');
-  }
-  function gOpen(ids) { gShow = ids; renderG(); $('gDialog').showModal(); }
-  function gAfter(msg) {
-    save(true); recomputeGE(); applyCfg(getCfg(), CFG_OWN); fillCourses(); render(); renderG(); toast(msg);
-    if (!gLog().length) $('gDialog').close();
-  }
-  function paintGFab() {
-    var f = $('gFab'); if (!f) return;
-    var n = gLog().length, nw = newLog().length;
-    f.hidden = isAdmin || !n;
-    $('gCount').hidden = !nw; $('gCount').textContent = nw;
-  }
   function paintScope() {
     document.body.classList.toggle('scope-all', isAdmin && scope === 'all');
     Array.prototype.forEach.call(document.querySelectorAll('#adminBar [data-scope]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-scope') === scope)); });
@@ -1570,7 +1425,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     var o = JSON.parse(undoStack.pop());
     state.events = o.p.events || []; state.classOverrides = o.p.classOverrides || {}; state.vacations = o.p.vacations || []; state.gDone = o.p.gDone || {};
     var gBefore = JSON.stringify(G);
-    G = normG(o.g); recomputeGE();
+    G = normG(o.g);
     applyCfg(o.p.cfg, o.p.cfgOwn); fillCourses();
     lastSnap = snap();
     save(true);
@@ -1579,8 +1434,8 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   }
   window.applyCloudData = function(payload) {
     if (!payload || !Array.isArray(payload.events)) return;
-    state.events = payload.events; state.showClasses = payload.showClasses !== false; state.classOverrides = payload.classOverrides || {}; state.vacations = payload.vacations || []; state.gDone = payload.gDone || {}; state.gLog = payload.gLog || []; recomputeGE(); applyCfg(payload.cfg, payload.cfgOwn); fillCourses(); setPanels(payload.panels);
-    try { localStorage.setItem(KEY, JSON.stringify({events:state.events,showClasses:state.showClasses,cfg:JSON.stringify(getCfg()),cfgOwn:CFG_OWN,gDone:state.gDone,gLog:state.gLog,panels:state.panels,classOverrides:state.classOverrides,vacations:state.vacations})); } catch(e) {}
+    state.events = payload.events; state.showClasses = payload.showClasses !== false; state.classOverrides = payload.classOverrides || {}; state.vacations = payload.vacations || []; state.gDone = payload.gDone || {}; applyCfg(payload.cfg, payload.cfgOwn); fillCourses(); setPanels(payload.panels);
+    try { localStorage.setItem(KEY, JSON.stringify({events:state.events,showClasses:state.showClasses,cfg:JSON.stringify(getCfg()),cfgOwn:CFG_OWN,gDone:state.gDone,panels:state.panels,classOverrides:state.classOverrides,vacations:state.vacations})); } catch(e) {}
     lastSnap = snap();
     render();
   };
@@ -1595,31 +1450,36 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   };
   window.addEventListener('offline', function () { toast('You are offline. Changes are saved on this device and will sync automatically.'); });
   window.addEventListener('online', function () { toast('Back online. Syncing...'); });
-  window.getCalendarData = function() { return {events:state.events,showClasses:state.showClasses,cfg:JSON.stringify(getCfg()),cfgOwn:CFG_OWN,gDone:state.gDone||{},gLog:state.gLog||[],panels:state.panels,classOverrides:state.classOverrides,vacations:state.vacations}; };
+  window.getCalendarData = function() { return {events:state.events,showClasses:state.showClasses,cfg:JSON.stringify(getCfg()),cfgOwn:CFG_OWN,gDone:state.gDone||{},panels:state.panels,classOverrides:state.classOverrides,vacations:state.vacations}; };
 
   var saved = load(); applyCfg(saved.cfg, saved.cfgOwn);
-  var state = {view: 'week', cursor: new Date(), events: saved.events, showClasses: saved.showClasses, classOverrides: saved.classOverrides || {}, vacations: saved.vacations || [], gDone: saved.gDone || {}, gLog: saved.gLog || [], panels: Object.assign({tasks: false, count: false, period: false, v: 2}, saved.panels && saved.panels.v === 2 ? saved.panels : {})};
+  var state = {view: 'week', cursor: new Date(), events: saved.events, showClasses: saved.showClasses, classOverrides: saved.classOverrides || {}, vacations: saved.vacations || [], gDone: saved.gDone || {}, panels: Object.assign({tasks: false, count: false, period: false, v: 2}, saved.panels && saved.panels.v === 2 ? saved.panels : {})};
   function fixCountTypes(p) {
     if (!p.countTypes) p.countTypes = {ct: false, exam: !!p.count};
     p.count = !!(p.countTypes.ct || p.countTypes.exam);
     return p;
   }
   fixCountTypes(state.panels);
-  pruneLog(); recomputeGE(); applyCfg(getCfg(), CFG_OWN);
   lastSnap = snap();
   var WIDGET_ENABLED = false;   // widget view is OFF for now. Change to true to turn it back on.
   var widgetMode = WIDGET_ENABLED && new URLSearchParams(location.search).get('widget') === '1';
   $('widgetBtn').hidden = !WIDGET_ENABLED;
   if (widgetMode) document.body.classList.add('widget-mode');
+  var THEMES = ['light', 'dark', 'black'], THEME_NAME = {light: 'Light', dark: 'Dark', black: 'Black'};
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    setSw('themeBtn', theme === 'dark');
-    var meta = $('themeMeta'); if (meta) meta.setAttribute('content', theme === 'dark' ? '#111722' : '#DDE6F5');
+    if (THEMES.indexOf(theme) < 0) theme = 'light';
+    var root = document.documentElement;
+    root.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+    if (theme === 'black') root.setAttribute('data-black', '1'); else root.removeAttribute('data-black');
+    var tv = $('themeVal'); if (tv) tv.textContent = THEME_NAME[theme];
+    var tb = $('themeBtn'); if (tb) tb.setAttribute('aria-label', 'Theme: ' + THEME_NAME[theme] + '. Tap to change');
+    var meta = $('themeMeta'); if (meta) meta.setAttribute('content', theme === 'black' ? '#000000' : theme === 'dark' ? '#111722' : '#DDE6F5');
   }
   var currentTheme = localStorage.getItem('akib-calendar-theme') || 'light';
+  if (THEMES.indexOf(currentTheme) < 0) currentTheme = 'light';
   applyTheme(currentTheme);
   $('themeBtn').addEventListener('click', function(){
-    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    currentTheme = THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length];
     localStorage.setItem('akib-calendar-theme', currentTheme); applyTheme(currentTheme);
   });
   $('widgetLabel').textContent = widgetMode ? 'Full calendar' : 'Widget view';
@@ -1690,17 +1550,17 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   /* ---------- week view ---------- */
   function evHtml(e) {
     var t = typeOf(e.type);
-    var meta = [fmtClock(e.time), e.course].filter(Boolean).join(', ');
-    return '<div class="ev' + (e.done ? ' done' : '') + (e._g ? ' shared' : '') + '" style="--c:' + t.color + '">' + (e._g ? dotHtml(entriesForEvent(e.id)) : '') +
+    var meta = [fmtClock(e.time), e.course ? cname(e.course) : ''].filter(Boolean).join(', ');
+    return '<div class="ev' + (e.done ? ' done' : '') + (e._g ? ' shared' : '') + '" style="--c:' + t.color + '">' +
       '<button class="tick" data-tick="' + e.id + '" aria-pressed="' + (!!e.done) + '" aria-label="' + (e.done ? 'Mark as not done' : 'Mark as done') + '">' + (e.done ? '&#10003;' : '') + '</button>' +
       '<button class="evb" data-edit="' + e.id + '"' + (e.note ? ' title="' + esc(e.note) + '"' : '') + '>' +
       '<span class="ty">' + esc(t.label) + '</span><span class="ttl">' + esc(e.title) + '</span>' +
       (meta ? '<span class="mt">' + esc(meta) + '</span>' : '') + '</button></div>';
   }
   function clsHtml(c, live) {
-    return '<div class="cls' + (live ? ' live' : '') + '" style="--c:' + COURSE_COLOR[c.code] + '">' + dotHtml(entriesForClass(c.id.slice(0, 10), c)) +
+    return '<div class="cls' + (live ? ' live' : '') + '" style="--c:' + COURSE_COLOR[c.code] + '">' +
       '<div class="t">' + fmtTime(c.start) + '\u2013' + fmtTime(c.end) + '</div>' +
-      '<div class="c">' + c.code + '</div>' +
+      '<div class="c">' + chtml(c.code) + '</div>' +
       '<div class="p">' + c.teacher + ', Room ' + ROOM + '</div>' +
       (live ? '<div class="p"><b>Running now</b></div>' : '') +
       '<button type="button" class="class-menu-trigger" data-class-menu-toggle="' + esc(c.id) + '" data-class-date="' + esc(c.id.slice(0,10)) + '" aria-label="Class options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>' +
@@ -1762,7 +1622,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
         html += clsHtml(r.c, cur).replace('<div class="cls', '<div class="cls pv-cls' + (past ? ' pv-past' : ''))
           .replace(/<div class="t">[^<]*<\/div>/, '<div class="t pv-head"><span class="pv-ord">' + lab + '</span><span class="pv-time">' + tm + '</span></div>');
       } else if (r.t === 'cancel') {
-        html += '<div class="pv-free pv-cancel' + (past ? ' pv-past' : '') + '">' + left + '<span class="pv-note"><s>' + esc(r.x.code) + '</s> cancelled</span></div>';
+        html += '<div class="pv-free pv-cancel' + (past ? ' pv-past' : '') + '">' + left + '<span class="pv-note"><s>' + chtml(r.x.code) + '</s> cancelled</span></div>';
       } else {
         html += '<div class="pv-free' + (past ? ' pv-past' : '') + (cur ? ' pv-now' : '') + '">' + left + '<span class="pv-note">No class</span></div>';
       }
@@ -1779,7 +1639,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     var vacation = isVacation(k);
     var cls = state.showClasses ? classesFor(d) : [];
     var html = '<section class="day' + (k === today ? ' today' : '') + (single ? ' single' : '') + '" aria-label="' + DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] + '">' +
-      '<header class="day-h"><span class="nm">' + DAYS[d.getDay()] + '</span><span class="dt">' + d.getDate() + ' ' + MON[d.getMonth()] + '</span>' + dotHtml(entriesForDay(k)) + '</header>' +
+      '<header class="day-h"><span class="nm">' + DAYS[d.getDay()] + '</span><span class="dt">' + d.getDate() + ' ' + MON[d.getMonth()] + '</span></header>' +
       '<div class="day-b">';
     if (vacation) html += '<div class="vacation-banner' + (k < today ? ' past' : '') + '">Vacation</div>';
     var pv = state.showClasses && state.panels && state.panels.period && !vacation && k >= ROUTINE_START && ((ROUTINE[d.getDay()] || []).length || cls.length);
@@ -1859,7 +1719,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   }
   function upHtml(e, diff) {
     var t = typeOf(e.type);
-    var meta = [t.label, e.course, fmtClock(e.time)].filter(Boolean).join(', ');
+    var meta = [t.label, e.course ? cname(e.course) : '', fmtClock(e.time)].filter(Boolean).join(', ');
     var when, late = false;
     if (diff < 0) { when = (-diff) + (diff === -1 ? ' day late' : ' days late'); late = true; }
     else if (diff === 0) when = 'Today';
@@ -1880,7 +1740,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
       else if (nx.off === 0) when = 'Today at ' + fmtTime(nx.c.start);
       else if (nx.off === 1) when = 'Tomorrow at ' + fmtTime(nx.c.start);
       else when = DAYS[nx.d.getDay()] + ' ' + nx.d.getDate() + ' ' + MON[nx.d.getMonth()] + ' at ' + fmtTime(nx.c.start);
-      html += '<h2>' + (nx.live ? 'Class now' : 'Next class') + '</h2><div class="big">' + nx.c.code + '</div>' +
+      html += '<h2>' + (nx.live ? 'Class now' : 'Next class') + '</h2><div class="big">' + chtml(nx.c.code) + '</div>' +
         '<div class="line">' + nx.c.teacher + ', Room ' + ROOM + '</div><div class="line"><b>' + when + '</b></div>';
     } else {
       html += '<h2>Next class</h2><p class="hint">No class in the next 10 days.</p>';
@@ -1912,7 +1772,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     if (!upc.length) html += '<p class="hint">No more classes in the next two weeks.</p>';
     upc.forEach(function (u) {
       var lab = u.off === 0 ? 'Today' : u.off === 1 ? 'Tomorrow' : SHORT[u.d.getDay()] + ' ' + u.d.getDate() + ' ' + MON[u.d.getMonth()];
-      html += '<div class="up"><span class="dot" style="background:' + COURSE_COLOR[u.c.code] + '"></span><span class="tx"><span class="ttl">' + esc(u.c.code) + '</span><br><span class="sm">' + esc(u.c.teacher) + ', Room ' + esc(ROOM) + '</span></span><span class="when" style="text-align:right">' + lab + '<br>' + fmtTime(u.c.start) + '\u2013' + fmtTime(u.c.end) + '</span></div>';
+      html += '<div class="up"><span class="dot" style="background:' + COURSE_COLOR[u.c.code] + '"></span><span class="tx"><span class="ttl">' + chtml(u.c.code) + '</span><br><span class="sm">' + esc(u.c.teacher) + ', Room ' + esc(ROOM) + '</span></span><span class="when" style="text-align:right">' + lab + '<br>' + fmtTime(u.c.start) + '\u2013' + fmtTime(u.c.end) + '</span></div>';
     });
     html += '</div>';
     if (!state.panels.tasks) html = html.slice(0, mTasks);
@@ -1928,7 +1788,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
       resultHtml = '<h2>Search results ('+matches.length+')</h2>';
       if (!matches.length) resultHtml += '<p class="hint">No matching events found.</p>';
       matches.slice(0,30).forEach(function(e){
-        resultHtml += '<button class="search-result" data-edit="'+e.id+'"><strong>'+esc(e.title)+'</strong><small>'+esc(e.date)+' · '+esc(typeOf(e.type).label)+(e.course?' · '+esc(e.course):'')+'</small></button>';
+        resultHtml += '<button class="search-result" data-edit="'+e.id+'"><strong>'+esc(e.title)+'</strong><small>'+esc(e.date)+' · '+esc(typeOf(e.type).label)+(e.course?' · '+esc(cname(e.course)):'')+'</small></button>';
       });
     }
     $('searchResults').innerHTML = resultHtml;
@@ -1944,14 +1804,14 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     var dateLabel = DAYS[now.getDay()] + ', ' + now.getDate() + ' ' + MONTHS[now.getMonth()];
     var html = '<div class="widget-surface"><div class="widget-date">'+dateLabel+'</div>';
     html += '<div class="widget-next"><div class="eyebrow">'+(current?'Class in progress':next?'Next class':'Class schedule')+'</div>';
-    if(next){html += '<strong>'+esc(next.code)+'</strong><small>'+fmtTime(next.start)+' – '+fmtTime(next.end)+' · '+esc(next.teacher)+' · Room '+ROOM+'</small>';}
+    if(next){html += '<strong>'+chtml(next.code)+'</strong><small>'+fmtTime(next.start)+' – '+fmtTime(next.end)+' · '+esc(next.teacher)+' · Room '+ROOM+'</small>';}
     else html += '<strong>No more classes today</strong><small>Enjoy the rest of your day</small>';
     html += '</div><div class="widget-list"><h3>Upcoming tasks</h3>';
     if(!upcoming.length) html += '<div class="widget-date">Nothing pending. You are all caught up.</div>';
     upcoming.forEach(function(e){
       var d=parse(e.date), diff=Math.round((d-todayStart)/86400000);
       var when=diff===0?'Today':diff===1?'Tomorrow':diff+' days';
-      html += '<button class="widget-item" data-edit="'+e.id+'"><i class="w-dot" style="background:'+typeOf(e.type).color+'"></i><span class="w-info"><strong>'+esc(e.title)+'</strong><small>'+esc(typeOf(e.type).label)+(e.course?' · '+esc(e.course):'')+'</small></span><span class="w-when">'+when+'</span></button>';
+      html += '<button class="widget-item" data-edit="'+e.id+'"><i class="w-dot" style="background:'+typeOf(e.type).color+'"></i><span class="w-info"><strong>'+esc(e.title)+'</strong><small>'+esc(typeOf(e.type).label)+(e.course?' · '+esc(cname(e.course)):'')+'</small></span><span class="w-when">'+when+'</span></button>';
     });
     html += '</div><div class="widget-foot"><span>Section A · RUET</span><button type="button" id="widgetFullBtn">Open calendar ↗</button></div></div>';
     $('widgetPanel').innerHTML=html;
@@ -1978,7 +1838,6 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
       $('board').innerHTML = renderMonth(now);
     }
     renderSide(now);
-    paintGFab();
   }
 
   /* ---------- add / edit dialog ---------- */
@@ -1987,16 +1846,16 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     return '<label><input type="radio" name="ftype" value="' + t.id + '"><span style="--c:' + t.color + '">' + t.label + '</span></label>';
   }).join('');
   $('fCourse').innerHTML = '<option value="">No course</option>' + COURSES.map(function (c) {
-    return '<option>' + c + '</option>';
+    return '<option value="' + esc(c) + '">' + esc(cname(c)) + '</option>';
   }).join('');
   $('filterType').innerHTML += TYPES.map(function(t){return '<option value="'+t.id+'">'+t.label+'</option>';}).join('');
-  $('filterCourse').innerHTML += COURSES.map(function(c){return '<option>'+c+'</option>';}).join('');
+  $('filterCourse').innerHTML += COURSES.map(function(c){return '<option value="'+esc(c)+'">'+esc(cname(c))+'</option>';}).join('');
 
   function openDlg(opts) {
     var e = null, eG = false;
     if (opts.id) {
       e = state.events.filter(function (x) { return x.id === opts.id; })[0] || null;
-      if (!e) { e = (GE.events || []).filter(function (x) { return x.id === opts.id; })[0] || null; eG = !!e; }
+      if (!e) { e = (G.events || []).filter(function (x) { return x.id === opts.id; })[0] || null; eG = !!e; }
     }
     if (eG && !isAdmin) { toast('Added by the class admin. You can still tick it as done.'); return; }
     editingId = e ? e.id : null; editingG = eG;
@@ -2086,7 +1945,6 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   function onBoardClick(ev) {
     var t = ev.target;
     if (!t || typeof t.closest !== 'function') return;
-    if (t.closest('[data-gdot]')) return;
     var menuToggle = t.closest('[data-class-menu-toggle]');
     if (menuToggle) {
       ev.preventDefault();
@@ -2133,7 +1991,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
       var list0 = classesFor(parse(dateKey)), c0 = list0.find(function (c) { return c.id === classId; });
       if (!c0) return;
       pendingClassTime = {date: dateKey, id: classId};
-      $('ctInfo').textContent = c0.code + ' \u00B7 ' + c0.teacher + ' \u00B7 only for this day';
+      $('ctInfo').textContent = cname(c0.code) + ' \u00B7 ' + c0.teacher + ' \u00B7 only for this day';
       $('ctStart').value = pad(Math.floor(c0.start / 60)) + ':' + pad(c0.start % 60);
       $('ctEnd').value = pad(Math.floor(c0.end / 60)) + ':' + pad(c0.end % 60);
       $('classTimeDialog').showModal();
@@ -2152,7 +2010,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     var tick = t.closest('[data-tick]');
     if (tick) {
       var tid = tick.getAttribute('data-tick');
-      if (!state.events.some(function (e) { return e.id === tid; }) && (GE.events || []).some(function (e) { return e.id === tid; })) {
+      if (!state.events.some(function (e) { return e.id === tid; }) && (G.events || []).some(function (e) { return e.id === tid; })) {
         state.gDone = state.gDone || {};
         if (state.gDone[tid]) delete state.gDone[tid]; else state.gDone[tid] = true;
       } else {
@@ -2210,28 +2068,6 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     });
   });
   $('undoBtn').addEventListener('click', undoLast);
-  document.addEventListener('click', function (ev) {
-    var d = ev.target && ev.target.closest ? ev.target.closest('[data-gdot]') : null;
-    if (!d) return;
-    ev.preventDefault(); ev.stopPropagation();
-    gOpen(d.getAttribute('data-gdot').split(','));
-  }, true);
-  $('gFab').addEventListener('click', function () { gOpen(null); });
-  $('gClose').addEventListener('click', function () { $('gDialog').close(); });
-  $('gDialog').addEventListener('click', function (ev) { if (ev.target === $('gDialog')) $('gDialog').close(); });
-  $('gList').addEventListener('click', function (ev) {
-    var b = ev.target.closest('[data-gact]'); if (!b) return;
-    var e = gLog().filter(function (x) { return x.id === b.getAttribute('data-gid'); })[0]; if (!e) return;
-    var act = b.getAttribute('data-gact');
-    e.status = act === 'back' ? 'reverted' : 'seen';
-    gAfter(act === 'back' ? 'Went back to your previous version.' : act === 'use' ? 'Using the updated version.' : 'Sign turned off.');
-  });
-  $('gBulk').addEventListener('click', function (ev) {
-    var b = ev.target.closest('[data-gbulk]'); if (!b) return;
-    if (b.getAttribute('data-gbulk') === 'off') gLog().forEach(function (e) { if (e.status === 'new') e.status = 'seen'; });
-    else state.gLog = gLog().filter(function (e) { return e.status !== 'seen'; });
-    gAfter('Done.');
-  });
   document.addEventListener('keydown', function (ev) {
     if (!isAdmin || !(ev.ctrlKey || ev.metaKey) || ev.shiftKey || (ev.key || '').toLowerCase() !== 'z') return;
     var t = ev.target, tag = t && t.tagName ? t.tagName.toLowerCase() : '';
@@ -2344,7 +2180,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
 
   /* ---------- menu: backup + routine editor ---------- */
   function fillCourses() {
-    var o = COURSES.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+    var o = COURSES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(cname(c)) + '</option>'; }).join('');
     $('fCourse').innerHTML = '<option value="">No course</option>' + o;
     $('filterCourse').innerHTML = '<option value="">All courses</option>' + o;
   }
@@ -2498,7 +2334,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     var ncfg = {start: $('rStart').value || ROUTINE_START, room: $('rRoom').value.trim() || ROOM, periods: periods, routine: routine};
     var toAll = isAdmin && scope === 'all';
     if (toAll) { G.cfg = JSON.stringify(ncfg); applyCfg(ncfg, false); gSave(); }
-    else { var baseCfg = JSON.parse(GE.cfg || JSON.stringify(DEFAULT_CFG)); applyCfg(ncfg, !sameCfg(ncfg, baseCfg)); }
+    else { var baseCfg = JSON.parse(G.cfg || JSON.stringify(DEFAULT_CFG)); applyCfg(ncfg, !sameCfg(ncfg, baseCfg)); }
     fillCourses(); save(); rdlg.close(); render(); toast(toAll ? 'Routine updated for everyone.' : 'Routine updated.');
   });
 
@@ -2652,7 +2488,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
 
   function nFired() { try { return JSON.parse(localStorage.getItem(NFIRED) || '{}'); } catch (e) { return {}; } }
   function nWhat(first, sess) { return sess ? 'Sessional' : (first ? 'First class' : 'Class'); }
-  function nBody(c) { return c.code + ' \u00B7 ' + fmtTime(c.start) + '\u2013' + fmtTime(c.end) + ' \u00B7 ' + c.teacher + ' \u00B7 Room ' + ROOM; }
+  function nBody(c) { return cname(c.code) + ' \u00B7 ' + fmtTime(c.start) + '\u2013' + fmtTime(c.end) + ' \u00B7 ' + c.teacher + ' \u00B7 Room ' + ROOM; }
   // every reminder that the current settings produce for the next `days` days
   function nCollect(days) {
     var today = new Date(), out = [];
