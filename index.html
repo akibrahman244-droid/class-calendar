@@ -944,7 +944,7 @@ body{touch-action:pan-y pinch-zoom}
 .ms-opt[aria-checked="true"] .ck svg{opacity:1;transform:none}
 
 /* ===== admin controls: apply-to switch + floating undo ===== */
-.adminbar{position:fixed;right:14px;bottom:78px;z-index:26;display:flex;align-items:center;gap:8px}
+.adminbar{position:fixed;left:14px;bottom:14px;z-index:26;display:flex;align-items:center;gap:8px}
 .adminbar[hidden]{display:none}
 .admin-seg{display:flex;padding:3px;gap:2px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-brd);box-shadow:var(--hi),0 8px 22px rgba(20,30,60,.16);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
 .admin-seg button{padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
@@ -956,6 +956,35 @@ body.scope-all .admin-seg{border-color:#E9B96A}
 .undo-fab:disabled{opacity:.4;cursor:default}
 .ev.shared .ty::after{content:" \00b7  Shared";font-weight:600;opacity:.7}
 body.widget-mode .adminbar{display:none}
+
+/* ===== updates from the admin: red dots + sheet + left floating button ===== */
+.cls,.ev,.day-h{position:relative}
+.gdot{position:absolute;z-index:5;width:24px;height:24px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
+.gdot::after{content:"";width:10px;height:10px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 4px rgba(229,72,77,.28)}
+.cls .gdot{right:36px;top:6px}
+.ev .gdot{right:30px;top:5px}
+.day-h .gdot{right:10px;top:50%;margin-top:-12px}
+@media (max-width:720px){.ev .gdot{right:38px}}
+.gfab{position:fixed;left:14px;bottom:14px;z-index:26;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;background:var(--glass-2);border:1px solid var(--glass-brd);box-shadow:var(--hi),0 8px 22px rgba(20,30,60,.16);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+.gfab[hidden]{display:none}
+.gfab svg{width:20px;height:20px}
+.gcount{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#E5484D;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--page)}
+.gcount[hidden]{display:none}
+body.widget-mode .gfab{display:none}
+#gDialog{width:min(480px,94vw);max-height:86vh}
+.gwrap{padding:16px;max-height:86vh;overflow:auto}
+.gbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gbar h2{margin:0;font-size:17px}
+.gclose{width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
+.gent{margin-top:10px;padding:12px;border-radius:14px;background:var(--btn);border:1px solid var(--glass-brd)}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gh b{font-size:13.5px}
+.gchip{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#1B2A41;white-space:nowrap}
+.gnew{background:#F6B9BD}.gseen{background:#BEE6DD}.grev{background:#F7CF8B}
+.gdiff div{margin-top:7px;font-size:12.5px;line-height:1.5}
+.gdiff span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.gbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gbtns .btn{padding:8px 12px;font-size:12.5px}
 
 /* ===== BLACK theme: pure black + glass (html gets data-theme=dark AND data-black) ===== */
 :root[data-theme="dark"][data-black]{--ink:#F2F2F2;--muted:#9C9CA0;--page:#000;--panel:#0A0A0A;--band:#0D0D0D;--mint:#1F4D47;--slate:#48484D;--slate-deep:#DADADD;--teal:#3FB9A6;--today:#0D1D1A;--rose:#E0607A;--line:#242424;
@@ -982,7 +1011,56 @@ html[data-black],html[data-black] body{background:#000}
 :root[data-theme="dark"][data-black] .ms-opt{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
 :root[data-theme="dark"][data-black]:not(#g) .btn.primary,:root[data-theme="dark"][data-black]:not(#g) .actions .btn.primary,:root[data-theme="dark"][data-black]:not(#g) .seg button[aria-pressed="true"]{background:linear-gradient(145deg,color-mix(in srgb,var(--teal) 42%,#000),color-mix(in srgb,var(--teal) 16%,#000));border:1px solid color-mix(in srgb,var(--teal) 70%,#000);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px rgba(0,0,0,.5)}
 :root[data-theme="dark"][data-black]:not(#g) .seg button[aria-pressed="true"]{background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06))}
-#themeBtn .tv{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
+.th-row{display:flex;align-items:center;gap:12px;padding:6px 8px 2px;font-size:14px;font-weight:600;color:var(--ink)}
+.th-row .ml{flex:1;min-width:0}
+.th-opts{display:flex;gap:6px;padding:4px 8px 8px}
+.th-opts button{flex:1;padding:8px 4px;border-radius:99px;font-weight:600;font-size:13px;color:var(--ink);background:var(--btn,rgba(255,255,255,.4));border:1px solid var(--glass-brd,rgba(255,255,255,.6));box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,background .2s}
+.th-opts button:active{transform:scale(.96)}
+.th-opts button[aria-pressed="true"]{background:linear-gradient(180deg,#7C8FB5,#566B9C);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px rgba(40,60,110,.25)}
+:root[data-theme="dark"][data-black] .th-opts button[aria-pressed="true"]{background:linear-gradient(145deg,color-mix(in srgb,var(--teal) 42%,#000),color-mix(in srgb,var(--teal) 16%,#000));border-color:color-mix(in srgb,var(--teal) 70%,#000)}
+
+/* ===== liquid-glass buttons (same look as the BCS tracker bottom bar) ===== */
+:root{--nbg:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.1) 60%,rgba(255,255,255,.22));--nlens:linear-gradient(135deg,rgba(150,168,208,.62),rgba(105,125,175,.34) 55%,rgba(150,168,208,.48));--nrim:rgba(255,255,255,.85);--nrimi:rgba(255,255,255,.9);--nrimo:rgba(255,255,255,.35);--gsh:rgba(30,45,90,.16);
+  --ptint:linear-gradient(135deg,rgba(130,148,190,.9),rgba(78,98,144,.72));--ttint:linear-gradient(135deg,rgba(100,198,180,.9),rgba(46,138,124,.74))}
+:root[data-theme="dark"]{--nbg:linear-gradient(135deg,rgba(120,140,190,.28),rgba(30,40,64,.2) 60%,rgba(120,140,190,.16));--nlens:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08) 45%,rgba(255,255,255,.14));--nrim:rgba(255,255,255,.35);--nrimi:rgba(255,255,255,.4);--nrimo:rgba(255,255,255,.12);--gsh:rgba(0,0,0,.4);
+  --ptint:linear-gradient(135deg,rgba(140,160,215,.62),rgba(80,100,160,.45));--ttint:linear-gradient(135deg,rgba(63,185,166,.6),rgba(36,110,100,.45))}
+:root[data-theme="dark"][data-black]{--nbg:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 60%,rgba(255,255,255,.08));--nlens:linear-gradient(135deg,rgba(63,185,166,.42),rgba(63,185,166,.1) 50%,rgba(255,255,255,.1));--nrim:rgba(255,255,255,.4);--nrimi:rgba(255,255,255,.42);--nrimo:rgba(255,255,255,.12);--gsh:rgba(0,0,0,.6);
+  --ptint:linear-gradient(135deg,rgba(63,185,166,.55),rgba(63,185,166,.14) 60%,rgba(255,255,255,.08));--ttint:linear-gradient(135deg,rgba(63,185,166,.6),rgba(63,185,166,.16) 60%,rgba(255,255,255,.08))}
+:root:not(#g) :is(.btn,.seg,.hdr-btn,.menu-fab,.th-opts button,.ms-opt,.sd,.add,.rback,.np-chip,.undo-fab,.gfab){background:var(--nbg)!important;border:1px solid var(--nrim)!important;-webkit-backdrop-filter:blur(20px) saturate(1.9)!important;backdrop-filter:blur(20px) saturate(1.9)!important;box-shadow:inset 2px 2px 3px var(--nrimi),inset -2px -2px 3px var(--nrimo),0 6px 16px var(--gsh)!important;transition:transform .15s,box-shadow .2s,background .2s}
+:root:not(#g) :is(.btn,.th-opts button,.sd,.add,.rback,.np-chip):active{transform:scale(.96)}
+/* selected: clear glass "lens" */
+:root:not(#g) :is(.seg button[aria-pressed="true"],.th-opts button[aria-pressed="true"]){background:var(--nlens)!important;color:var(--ink)!important;font-weight:700;border:1px solid var(--nrim)!important;-webkit-backdrop-filter:blur(2.5px) saturate(1.4)!important;backdrop-filter:blur(2.5px) saturate(1.4)!important;box-shadow:inset 0 0 10px rgba(255,255,255,.25),inset 2px 2px 3px var(--nrimi),inset -2px -2px 3px var(--nrimo),0 4px 12px var(--gsh)!important}
+/* primary + selected day: tinted glass */
+:root:not(#g) :is(.btn.primary,.actions .btn.primary,.sd[aria-pressed="true"]){background:var(--ptint)!important;color:#fff!important;box-shadow:inset 0 0 10px rgba(255,255,255,.22),inset 2px 2px 3px var(--nrimi),inset -2px -2px 3px var(--nrimo),0 6px 16px var(--gsh)!important}
+:root:not(#g) .sd.today[aria-pressed="true"]{background:var(--ttint)!important}
+:root:not(#g) .btn.danger{color:var(--rose)}
+
+/* ===== black theme: calm dark-glass class/event cards (no bright pastel blocks) ===== */
+:root[data-theme="dark"][data-black] .cls,:root[data-theme="dark"][data-black] .ev{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,var(--c) 8%,transparent) 70%),rgba(0,0,0,.72);border-color:color-mix(in srgb,var(--c) 50%,rgba(255,255,255,.22));color:var(--ink);box-shadow:inset 4px 0 0 color-mix(in srgb,var(--c) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.2),0 6px 16px rgba(0,0,0,.5)}
+:root[data-theme="dark"][data-black] .cls.live{box-shadow:0 0 0 2px var(--teal),inset 4px 0 0 color-mix(in srgb,var(--c) 85%,transparent),0 8px 20px rgba(0,0,0,.5)}
+:root[data-theme="dark"][data-black] .cls::after,:root[data-theme="dark"][data-black] .ev::after{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 50%)}
+:root[data-theme="dark"][data-black] .cls .t,:root[data-theme="dark"][data-black] .cls .p,:root[data-theme="dark"][data-black] .ev .ty,:root[data-theme="dark"][data-black] .ev .mt{color:#BDBDC4}
+:root[data-theme="dark"][data-black] .cls .c,:root[data-theme="dark"][data-black] .ev .ttl{color:var(--ink)}
+:root[data-theme="dark"][data-black] .ev .tick{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:var(--ink)}
+:root[data-theme="dark"][data-black] .cls .class-menu-trigger{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.26)!important;color:var(--ink)!important;box-shadow:inset 1px 1px 2px rgba(255,255,255,.3)!important}
+:root[data-theme="dark"][data-black] .pv-cls .pv-ord{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26);color:var(--ink)}
+:root[data-theme="dark"][data-black] .types span{background:color-mix(in srgb,var(--c) 32%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.2))}
+:root[data-theme="dark"][data-black] .pill{position:relative;color:var(--ink)}
+:root[data-theme="dark"][data-black] .pill::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(0,0,0,.66);pointer-events:none}
+:root[data-theme="dark"][data-black] .pill .pt{position:relative;z-index:1;color:var(--ink)}
+:root[data-theme="dark"][data-black] .cls .class-menu-trigger svg,:root[data-theme="dark"][data-black] .cls .class-menu-trigger svg *{fill:#F2F2F2!important;color:#F2F2F2!important;stroke:none!important}
+
+/* ===== black theme: PROPER frosted glass (coloured glow behind + translucent panels + blur + bright rims) ===== */
+:root[data-theme="dark"][data-black] body::before{background:radial-gradient(circle at 8% 6%,rgba(63,185,166,.85) 0,transparent 38%),radial-gradient(circle at 96% 24%,rgba(110,120,255,.75) 0,transparent 36%),radial-gradient(circle at 10% 60%,rgba(224,96,160,.6) 0,transparent 34%),radial-gradient(circle at 88% 92%,rgba(63,185,166,.75) 0,transparent 40%);opacity:.42}
+:root[data-theme="dark"][data-black] body:not(.widget-mode) .top{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 55%,rgba(255,255,255,.1)),rgba(0,0,0,.22);-webkit-backdrop-filter:blur(26px) saturate(1.9);backdrop-filter:blur(26px) saturate(1.9);box-shadow:inset 1px 1px 2px rgba(255,255,255,.4),inset -1px -1px 2px rgba(255,255,255,.1),0 12px 32px rgba(0,0,0,.5)}
+:root[data-theme="dark"][data-black]:not(#g) .day,:root[data-theme="dark"][data-black] .card{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 55%,rgba(255,255,255,.07)),rgba(0,0,0,.26);-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);border:1px solid rgba(255,255,255,.3);box-shadow:inset 1px 1px 2px rgba(255,255,255,.4),inset -1px -1px 2px rgba(255,255,255,.1),0 12px 32px rgba(0,0,0,.45)}
+:root[data-theme="dark"][data-black]:not(#g) .day.today{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(63,185,166,.2) 58%,rgba(255,255,255,.06)),rgba(0,0,0,.26)}
+:root[data-theme="dark"][data-black] .side .card.now{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(63,185,166,.2) 60%,rgba(255,255,255,.06)),rgba(0,0,0,.26)}
+:root[data-theme="dark"][data-black] .cls,:root[data-theme="dark"][data-black] .ev{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 42%,transparent),color-mix(in srgb,var(--c) 14%,transparent) 70%),rgba(0,0,0,.18);-webkit-backdrop-filter:blur(18px) saturate(1.9);backdrop-filter:blur(18px) saturate(1.9);border-color:color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.3));box-shadow:inset 4px 0 0 color-mix(in srgb,var(--c) 90%,transparent),inset 1px 1px 2px rgba(255,255,255,.4),inset -1px -1px 2px rgba(255,255,255,.1),0 8px 20px rgba(0,0,0,.45)}
+:root[data-theme="dark"][data-black] .cls.live{box-shadow:0 0 0 2px var(--teal),inset 4px 0 0 color-mix(in srgb,var(--c) 90%,transparent),inset 1px 1px 2px rgba(255,255,255,.4),0 8px 20px rgba(0,0,0,.45)}
+:root[data-theme="dark"][data-black] .cls::after,:root[data-theme="dark"][data-black] .ev::after{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 48%)}
+:root[data-theme="dark"][data-black] dialog{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 60%),rgba(8,8,8,.55);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8)}
+:root[data-theme="dark"][data-black]:not(#g) .mc{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 55%,rgba(255,255,255,.06)),rgba(0,0,0,.26);-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);border:1px solid rgba(255,255,255,.28);box-shadow:inset 1px 1px 2px rgba(255,255,255,.35),inset -1px -1px 2px rgba(255,255,255,.08),0 6px 16px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -1020,7 +1098,8 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
 <div class="menu-backdrop" id="menuBackdrop"></div>
 <nav class="quick-menu" id="quickMenu" aria-label="Calendar settings">
   <div class="menu-heading">Appearance</div>
-  <button class="menu-item" id="themeBtn" type="button"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="ml"><span id="themeLabel">Theme</span></span><span class="tv" id="themeVal">Light</span></button>
+  <div class="th-row"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="ml" id="themeLabel">Theme</span></div>
+  <div class="th-opts" id="themeOpts" role="group" aria-label="Theme"><button type="button" data-th="light" aria-pressed="false">Light</button><button type="button" data-th="dark" aria-pressed="false">Dark</button><button type="button" data-th="black" aria-pressed="false">Black</button></div>
   <button class="menu-item" id="widgetBtn" type="button"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><rect x="12" y="11" width="6" height="5" rx="1.2"/></svg></span><span class="ml"><span id="widgetLabel">Widget view</span></span></button>
   <button class="menu-item" id="searchToggle" type="button"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></span><span class="ml">Search events</span></button>
   <div class="menu-heading">Show on calendar</div>
@@ -1101,6 +1180,15 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     <aside class="side" id="side"></aside>
   </section>
 </main>
+<button type="button" class="gfab" id="gFab" hidden aria-label="Updates from the admin" title="Updates from the admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span class="gcount" id="gCount" hidden>0</span></button>
+<dialog id="gDialog" aria-labelledby="gTitle">
+  <div class="gwrap">
+    <div class="gbar"><h2 id="gTitle">Updates from the admin</h2><button type="button" class="gclose" id="gClose" aria-label="Close">&times;</button></div>
+    <p class="hint" id="gHint"></p>
+    <div id="gList"></div>
+    <div class="actions" id="gBulk"></div>
+  </div>
+</dialog>
 <div class="adminbar" id="adminBar" hidden>
   <div class="admin-seg" role="group" aria-label="Apply changes to">
     <button type="button" data-scope="me" aria-pressed="true">Only me</button>
@@ -1293,6 +1381,8 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
       vacations: Array.isArray(o.vacations) ? o.vacations : [], cfg: typeof o.cfg === 'string' ? o.cfg : null};
   }
   try { var gRaw = localStorage.getItem(GKEY); if (gRaw) G = normG(JSON.parse(gRaw)); } catch (e) {}
+  var GE = G;                         // what this person actually sees (G minus updates they went back on)
+  var gHaveBase = !!gRaw;
   function sameCfg(a, b) { return JSON.stringify([a.routine, a.periods, a.room]) === JSON.stringify([b.routine, b.periods, b.room]); }
   function getCfg() { return {start: ROUTINE_START, room: ROOM, periods: PERIOD, routine: ROUTINE}; }
   function applyCfg(c, own) {
@@ -1303,13 +1393,13 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     CFG_OWN = !!own;
     if (!CFG_OWN) {
       c = JSON.parse(JSON.stringify(DEFAULT_CFG));
-      if (G.cfg) { try { var gc = JSON.parse(G.cfg); if (gc && gc.routine && Array.isArray(gc.periods)) c = gc; } catch (e) {} }
+      if (GE.cfg) { try { var gc = JSON.parse(GE.cfg); if (gc && gc.routine && Array.isArray(gc.periods)) c = gc; } catch (e) {} }
     }
     var old = COURSE_COLOR, cc = {};
     ROUTINE_START = '2026-11-22'; ROOM = c.room || ROOM; PERIOD = c.periods; ROUTINE = c.routine;
     function add(code) { if (code && !cc[code]) cc[code] = old[code] || PALETTE[Object.keys(cc).length % PALETTE.length]; }
     Object.keys(ROUTINE).forEach(function (d) { ROUTINE[d].forEach(function (r) { add(r[2]); }); });
-    ((state && state.events) || []).concat(G.events || []).forEach(function (e) { add(e.course); });
+    ((state && state.events) || []).concat(GE.events || []).forEach(function (e) { add(e.course); });
     COURSE_COLOR = cc; COURSES = Object.keys(cc);
   }
 
@@ -1334,16 +1424,16 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function typeOf(id) { return TYPES.filter(function (t) { return t.id === id; })[0] || TYPES[TYPES.length - 1]; }
   function isVacation(key) {
-    return ((state && state.vacations) || []).concat(G.vacations || []).some(function(v){ return key >= v.start && key <= v.end; });
+    return ((state && state.vacations) || []).concat(GE.vacations || []).some(function(v){ return key >= v.start && key <= v.end; });
   }
   function overrideFor(key, only) {
     var has = Object.prototype.hasOwnProperty;
     if (only !== 'g' && state && state.classOverrides && has.call(state.classOverrides, key)) return state.classOverrides[key];
-    if (G.classOverrides && has.call(G.classOverrides, key)) return G.classOverrides[key];
+    if (GE.classOverrides && has.call(GE.classOverrides, key)) return GE.classOverrides[key];
     return null;
   }
   function gEvents() {
-    return (G.events || []).map(function (e) { var c = Object.assign({}, e); c._g = true; c.done = !!(state && state.gDone && state.gDone[e.id]); return c; });
+    return (GE.events || []).map(function (e) { var c = Object.assign({}, e); c._g = true; c.done = !!(state && state.gDone && state.gDone[e.id]); return c; });
   }
   function allEvents() { return state.events.concat(gEvents()); }
   function classesFor(d, only) {
@@ -1367,10 +1457,10 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
       var raw = localStorage.getItem(KEY);
       if (raw) {
         var o = JSON.parse(raw);
-        if (o && Array.isArray(o.events)) return {events: o.events, showClasses: o.showClasses !== false, cfg: o.cfg, cfgOwn: o.cfgOwn, gDone: o.gDone || {}, panels: o.panels, classOverrides: o.classOverrides || {}, vacations: o.vacations || []};
+        if (o && Array.isArray(o.events)) return {events: o.events, showClasses: o.showClasses !== false, cfg: o.cfg, cfgOwn: o.cfgOwn, gDone: o.gDone || {}, gLog: o.gLog || [], panels: o.panels, classOverrides: o.classOverrides || {}, vacations: o.vacations || []};
       }
     } catch (e) {}
-    return {events: [], showClasses: true, classOverrides: {}, vacations: [], gDone: {}};
+    return {events: [], showClasses: true, classOverrides: {}, vacations: [], gDone: {}, gLog: []};
   }
   var PENDKEY = KEY + '-pending';
   window.calendarPending = {
@@ -1396,7 +1486,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   function save(noUndo) {
     try { nQueueSync(); } catch (e) {}
     if (window.calendarCloudActive) { try { localStorage.setItem(PENDKEY, String(Date.now()) + '-' + Math.random().toString(36).slice(2, 6)); } catch (e) {} }
-    var payload = {events: state.events, showClasses: state.showClasses, cfg: JSON.stringify(getCfg()), cfgOwn: CFG_OWN, gDone: state.gDone || {}, panels: state.panels, classOverrides: state.classOverrides, vacations: state.vacations};
+    var payload = {events: state.events, showClasses: state.showClasses, cfg: JSON.stringify(getCfg()), cfgOwn: CFG_OWN, gDone: state.gDone || {}, gLog: state.gLog || [], panels: state.panels, classOverrides: state.classOverrides, vacations: state.vacations};
     try { localStorage.setItem(KEY, JSON.stringify(payload)); }
     catch (e) { toast('Could not save in this browser. Use Save backup.'); }
     if (window.calendarCloudSave) window.calendarCloudSave(payload);
@@ -1404,18 +1494,168 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   }
   window.calToast = toast;
   window.getGlobalData = function () { return G; };
+  /* ---------- updates from the admin, shown to everyone else ---------- */
+  function jparse(x) { try { return JSON.parse(x); } catch (e) { return null; } }
+  function gLog() { return (state && state.gLog) || []; }
+  function cfgOf(g) { try { if (g && g.cfg) return JSON.parse(g.cfg); } catch (e) {} return JSON.parse(JSON.stringify(DEFAULT_CFG)); }
+  function dayLabel(d) { var t = parse(d); return SHORT[t.getDay()] + ' ' + t.getDate() + ' ' + MON[t.getMonth()]; }
+  function recomputeGE() {
+    var rev = isAdmin ? [] : gLog().filter(function (e) { return e.status === 'reverted'; });
+    if (!rev.length) { GE = G; return; }
+    var g = JSON.parse(JSON.stringify(G)), cfg = null;
+    rev.forEach(function (e) {
+      var k = e.key, v = k.slice(3), pv = jparse(e.p);
+      if (k.indexOf('ov:') === 0) { if (pv == null) delete g.classOverrides[v]; else g.classOverrides[v] = pv; }
+      else if (k.indexOf('vac:') === 0) { g.vacations = g.vacations.filter(function (x) { return x.start + '|' + x.end !== v; }); if (pv) g.vacations.push(pv); }
+      else if (k.indexOf('ev:') === 0) { g.events = g.events.filter(function (x) { return x.id !== v; }); if (pv) g.events.push(pv); }
+      else if (k.indexOf('rt:') === 0) {
+        if (!cfg) cfg = cfgOf(g);
+        if (v === 'room') cfg.room = pv; else if (v === 'periods') cfg.periods = pv;
+        else if (pv && pv.length) cfg.routine[v] = pv; else delete cfg.routine[v];
+      }
+    });
+    if (cfg) g.cfg = JSON.stringify(cfg);
+    GE = g;
+  }
+  function pruneLog() {
+    if (!state || !state.gLog) return;
+    var now = Date.now();
+    state.gLog = state.gLog.filter(function (e) { return !(e.status === 'seen' && now - e.at > 30 * 864e5); });
+  }
+  function diffG(a, b) {
+    var out = [], m, ks = {};
+    Object.keys(a.classOverrides).concat(Object.keys(b.classOverrides)).forEach(function (d) { ks[d] = 1; });
+    Object.keys(ks).sort().forEach(function (d) {
+      var p = a.classOverrides[d] === undefined ? null : a.classOverrides[d], n = b.classOverrides[d] === undefined ? null : b.classOverrides[d];
+      if (JSON.stringify(p) !== JSON.stringify(n)) out.push({key: 'ov:' + d, prev: p, next: n, label: 'Class update \u00b7 ' + dayLabel(d)});
+    });
+    m = {};
+    a.vacations.forEach(function (v) { m[v.start + '|' + v.end] = {p: v, n: null}; });
+    b.vacations.forEach(function (v) { var sg = v.start + '|' + v.end; if (m[sg]) m[sg].n = v; else m[sg] = {p: null, n: v}; });
+    Object.keys(m).forEach(function (sg) {
+      var x = m[sg]; if (x.p && x.n) return;
+      var v = x.n || x.p;
+      out.push({key: 'vac:' + sg, prev: x.p, next: x.n, label: (x.n ? 'Vacation added \u00b7 ' : 'Vacation removed \u00b7 ') + vacLabel(v.start) + (v.end !== v.start ? ' \u2013 ' + vacLabel(v.end) : '')});
+    });
+    m = {};
+    a.events.forEach(function (e) { m[e.id] = {p: e, n: null}; });
+    b.events.forEach(function (e) { if (m[e.id]) m[e.id].n = e; else m[e.id] = {p: null, n: e}; });
+    Object.keys(m).forEach(function (id) {
+      var x = m[id]; if (JSON.stringify(x.p) === JSON.stringify(x.n)) return;
+      var e = x.n || x.p;
+      out.push({key: 'ev:' + id, prev: x.p, next: x.n, label: (!x.p ? 'New item \u00b7 ' : !x.n ? 'Item removed \u00b7 ' : 'Item changed \u00b7 ') + e.title});
+    });
+    if (!CFG_OWN) {
+      var ca = cfgOf(a), cb = cfgOf(b); ks = {};
+      Object.keys(ca.routine).concat(Object.keys(cb.routine)).forEach(function (d) { ks[d] = 1; });
+      Object.keys(ks).forEach(function (d) {
+        var p = ca.routine[d] || null, n = cb.routine[d] || null;
+        if (JSON.stringify(p) !== JSON.stringify(n)) out.push({key: 'rt:' + d, prev: p, next: n, label: 'Weekly routine \u00b7 ' + DAYS[+d]});
+      });
+      if (ca.room !== cb.room) out.push({key: 'rt:room', prev: ca.room, next: cb.room, label: 'Weekly routine \u00b7 Room'});
+      if (JSON.stringify(ca.periods) !== JSON.stringify(cb.periods)) out.push({key: 'rt:periods', prev: ca.periods, next: cb.periods, label: 'Weekly routine \u00b7 Period times'});
+    }
+    return out;
+  }
+  function logChanges(chs) {
+    var list = state.gLog = state.gLog || [], added = 0, now = Date.now();
+    chs.forEach(function (ch) {
+      var p = JSON.stringify(ch.prev), n = JSON.stringify(ch.next), ix = -1;
+      list.forEach(function (e, i) { if (e.key === ch.key) ix = i; });
+      var ex = ix >= 0 ? list[ix] : null;
+      if (ex && ex.n === n) return;
+      if (ex && ex.status === 'new') { ex.n = n; ex.label = ch.label; ex.at = now; if (ex.p === ex.n) list.splice(ix, 1); added++; return; }
+      var base = (ex && ex.status === 'reverted') ? ex.p : p;
+      if (ex) list.splice(ix, 1);
+      list.push({id: uid(), key: ch.key, label: ch.label, p: base, n: n, at: now, status: 'new'});
+      added++;
+    });
+    return added;
+  }
   window.applyGlobalData = function (data) {
-    G = normG(data);
+    var nxt = normG(data), added = 0;
+    if (!isAdmin && gHaveBase) added = logChanges(diffG(G, nxt));
+    gHaveBase = true;
+    G = nxt;
     try { localStorage.setItem(GKEY, JSON.stringify(G)); } catch (e) {}
-    applyCfg(getCfg(), CFG_OWN); fillCourses();
+    pruneLog(); recomputeGE(); applyCfg(getCfg(), CFG_OWN); fillCourses();
+    if (added) { save(true); toast('The admin updated something. Tap the red dot to see what changed.'); }
     lastSnap = snap(); render();
+    if (!$('gDialog').open) { /* nothing */ } else renderG();
     try { nQueueSync(); } catch (e) {}
   };
   window.setCalendarAdmin = function (flag) {
     isAdmin = !!flag; if (!isAdmin) scope = 'me';
+    if (isAdmin && state && state.gLog && state.gLog.length) { state.gLog = []; save(true); }
+    recomputeGE(); applyCfg(getCfg(), CFG_OWN); fillCourses();
     var bar = $('adminBar'); if (bar) bar.hidden = !isAdmin;
-    paintScope(); updateUndoBtn();
+    paintScope(); updateUndoBtn(); render();
   };
+  /* red dots + the "what changed" sheet */
+  function newLog() { return isAdmin ? [] : gLog().filter(function (e) { return e.status === 'new'; }); }
+  function dotHtml(ids) { return ids.length ? '<button type="button" class="gdot" data-gdot="' + ids.join(',') + '" aria-label="Updated by the admin. Tap to see what changed"></button>' : ''; }
+  function entriesForDay(k) {
+    return newLog().filter(function (e) {
+      if (e.key === 'ov:' + k) return true;
+      if (e.key.indexOf('vac:') === 0) { var r = e.key.slice(4).split('|'); return k >= r[0] && k <= r[1]; }
+      return false;
+    }).map(function (e) { return e.id; });
+  }
+  function entriesForEvent(id) { return newLog().filter(function (e) { return e.key === 'ev:' + id; }).map(function (e) { return e.id; }); }
+  function ckey(code, st, en, tc) { return code + '|' + st + '|' + en + '|' + tc; }
+  function setOfOv(list, k) {
+    var o = {}, d = parse(k);
+    (list || (ROUTINE[d.getDay()] || []).map(function (r) { return {code: r[2], teacher: r[3], start: PERIOD[r[0]][0], end: PERIOD[r[1]][1]}; })).forEach(function (c) { o[ckey(c.code, c.start, c.end, c.teacher)] = 1; });
+    return o;
+  }
+  function setOfRt(list) { var o = {}; (list || []).forEach(function (r) { if (PERIOD[r[0]] && PERIOD[r[1]]) o[ckey(r[2], PERIOD[r[0]][0], PERIOD[r[1]][1], r[3])] = 1; }); return o; }
+  function entriesForClass(k, c) {
+    var key = ckey(c.code, c.start, c.end, c.teacher), dow = parse(k).getDay(), out = [];
+    newLog().forEach(function (e) {
+      if (e.key === 'ov:' + k) { if (setOfOv(jparse(e.n), k)[key] && !setOfOv(jparse(e.p), k)[key]) out.push(e.id); }
+      else if (e.key === 'rt:' + dow && !overrideFor(k)) { if (setOfRt(jparse(e.n))[key] && !setOfRt(jparse(e.p))[key]) out.push(e.id); }
+    });
+    return out;
+  }
+  function fmtCls(c) { return esc(cname(c.code)) + ' \u00b7 ' + fmtTime(c.start) + '\u2013' + fmtTime(c.end) + (c.teacher ? ' \u00b7 ' + esc(c.teacher) : ''); }
+  function describeVal(e, raw) {
+    var v = jparse(raw), k = e.key;
+    if (k.indexOf('ov:') === 0) return v === null ? 'Normal weekly routine' : (v.length ? v.map(fmtCls).join('<br>') : 'No classes');
+    if (k.indexOf('vac:') === 0) return v ? 'Vacation' : 'No vacation';
+    if (k.indexOf('ev:') === 0) return !v ? 'Not there' : esc(typeOf(v.type).label) + ' \u00b7 ' + esc(v.title) + ' \u00b7 ' + dayLabel(v.date) + (v.time ? ' \u00b7 ' + esc(fmtClock(v.time)) : '');
+    if (k === 'rt:room') return 'Room ' + esc(v);
+    if (k === 'rt:periods') return (v || []).slice(1).map(function (q, i) { return (i + 1) + ': ' + fmtTime(q[0]) + '\u2013' + fmtTime(q[1]); }).join('<br>');
+    if (!v || !v.length) return 'No classes';
+    return v.map(function (r) { return esc(cname(r[2])) + ' \u00b7 ' + (PERIOD[r[0]] && PERIOD[r[1]] ? fmtTime(PERIOD[r[0]][0]) + '\u2013' + fmtTime(PERIOD[r[1]][1]) : 'period ' + r[0] + '\u2013' + r[1]) + (r[3] ? ' \u00b7 ' + esc(r[3]) : ''); }).join('<br>');
+  }
+  var gShow = null;
+  function renderG() {
+    var list = gLog().slice().sort(function (a, b) { return ((b.status === 'new') - (a.status === 'new')) || (b.at - a.at); });
+    if (gShow) list = list.filter(function (e) { return gShow.indexOf(e.id) >= 0; });
+    $('gTitle').textContent = gShow ? 'What changed' : 'Updates from the admin';
+    $('gHint').textContent = gShow ? '' : 'Go back to your previous version of any update, or keep it.';
+    $('gList').innerHTML = list.map(function (e) {
+      var chip = e.status === 'new' ? ['New', 'gnew'] : e.status === 'seen' ? ['Updated', 'gseen'] : ['Went back', 'grev'];
+      var id = ' data-gid="' + esc(e.id) + '"';
+      var btns = e.status === 'reverted' ? '<button type="button" class="btn primary" data-gact="use"' + id + '>Use updated</button>'
+        : '<button type="button" class="btn" data-gact="back"' + id + '>Go back to my previous</button>' + (e.status === 'new' ? '<button type="button" class="btn primary" data-gact="off"' + id + '>Turn off sign</button>' : '');
+      return '<div class="gent"><div class="gh"><b>' + esc(e.label) + '</b><i class="gchip ' + chip[1] + '">' + chip[0] + '</i></div>' +
+        '<div class="gdiff"><div><span>Before</span>' + describeVal(e, e.p) + '</div><div><span>Now</span>' + describeVal(e, e.n) + '</div></div><div class="gbtns">' + btns + '</div></div>';
+    }).join('') || '<p class="hint">No updates.</p>';
+    var hasNew = gLog().some(function (e) { return e.status === 'new'; }), hasSeen = gLog().some(function (e) { return e.status === 'seen'; });
+    $('gBulk').innerHTML = gShow ? '' : (hasNew ? '<button type="button" class="btn" data-gbulk="off">Turn off all signs</button>' : '') + (hasSeen ? '<button type="button" class="btn" data-gbulk="clear">Clear list</button>' : '');
+  }
+  function gOpen(ids) { gShow = ids; renderG(); $('gDialog').showModal(); }
+  function gAfter(msg) {
+    save(true); recomputeGE(); applyCfg(getCfg(), CFG_OWN); fillCourses(); render(); renderG(); toast(msg);
+    if (!gLog().length) $('gDialog').close();
+  }
+  function paintGFab() {
+    var f = $('gFab'); if (!f) return;
+    var n = gLog().length, nw = newLog().length;
+    f.hidden = isAdmin || !n;
+    $('gCount').hidden = !nw; $('gCount').textContent = nw;
+  }
   function paintScope() {
     document.body.classList.toggle('scope-all', isAdmin && scope === 'all');
     Array.prototype.forEach.call(document.querySelectorAll('#adminBar [data-scope]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-scope') === scope)); });
@@ -1425,7 +1665,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     var o = JSON.parse(undoStack.pop());
     state.events = o.p.events || []; state.classOverrides = o.p.classOverrides || {}; state.vacations = o.p.vacations || []; state.gDone = o.p.gDone || {};
     var gBefore = JSON.stringify(G);
-    G = normG(o.g);
+    G = normG(o.g); recomputeGE();
     applyCfg(o.p.cfg, o.p.cfgOwn); fillCourses();
     lastSnap = snap();
     save(true);
@@ -1434,8 +1674,8 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   }
   window.applyCloudData = function(payload) {
     if (!payload || !Array.isArray(payload.events)) return;
-    state.events = payload.events; state.showClasses = payload.showClasses !== false; state.classOverrides = payload.classOverrides || {}; state.vacations = payload.vacations || []; state.gDone = payload.gDone || {}; applyCfg(payload.cfg, payload.cfgOwn); fillCourses(); setPanels(payload.panels);
-    try { localStorage.setItem(KEY, JSON.stringify({events:state.events,showClasses:state.showClasses,cfg:JSON.stringify(getCfg()),cfgOwn:CFG_OWN,gDone:state.gDone,panels:state.panels,classOverrides:state.classOverrides,vacations:state.vacations})); } catch(e) {}
+    state.events = payload.events; state.showClasses = payload.showClasses !== false; state.classOverrides = payload.classOverrides || {}; state.vacations = payload.vacations || []; state.gDone = payload.gDone || {}; state.gLog = payload.gLog || []; recomputeGE(); applyCfg(payload.cfg, payload.cfgOwn); fillCourses(); setPanels(payload.panels);
+    try { localStorage.setItem(KEY, JSON.stringify({events:state.events,showClasses:state.showClasses,cfg:JSON.stringify(getCfg()),cfgOwn:CFG_OWN,gDone:state.gDone,gLog:state.gLog,panels:state.panels,classOverrides:state.classOverrides,vacations:state.vacations})); } catch(e) {}
     lastSnap = snap();
     render();
   };
@@ -1450,16 +1690,17 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   };
   window.addEventListener('offline', function () { toast('You are offline. Changes are saved on this device and will sync automatically.'); });
   window.addEventListener('online', function () { toast('Back online. Syncing...'); });
-  window.getCalendarData = function() { return {events:state.events,showClasses:state.showClasses,cfg:JSON.stringify(getCfg()),cfgOwn:CFG_OWN,gDone:state.gDone||{},panels:state.panels,classOverrides:state.classOverrides,vacations:state.vacations}; };
+  window.getCalendarData = function() { return {events:state.events,showClasses:state.showClasses,cfg:JSON.stringify(getCfg()),cfgOwn:CFG_OWN,gDone:state.gDone||{},gLog:state.gLog||[],panels:state.panels,classOverrides:state.classOverrides,vacations:state.vacations}; };
 
   var saved = load(); applyCfg(saved.cfg, saved.cfgOwn);
-  var state = {view: 'week', cursor: new Date(), events: saved.events, showClasses: saved.showClasses, classOverrides: saved.classOverrides || {}, vacations: saved.vacations || [], gDone: saved.gDone || {}, panels: Object.assign({tasks: false, count: false, period: false, v: 2}, saved.panels && saved.panels.v === 2 ? saved.panels : {})};
+  var state = {view: 'week', cursor: new Date(), events: saved.events, showClasses: saved.showClasses, classOverrides: saved.classOverrides || {}, vacations: saved.vacations || [], gDone: saved.gDone || {}, gLog: saved.gLog || [], panels: Object.assign({tasks: false, count: false, period: false, v: 2}, saved.panels && saved.panels.v === 2 ? saved.panels : {})};
   function fixCountTypes(p) {
     if (!p.countTypes) p.countTypes = {ct: false, exam: !!p.count};
     p.count = !!(p.countTypes.ct || p.countTypes.exam);
     return p;
   }
   fixCountTypes(state.panels);
+  pruneLog(); recomputeGE(); applyCfg(getCfg(), CFG_OWN);
   lastSnap = snap();
   var WIDGET_ENABLED = false;   // widget view is OFF for now. Change to true to turn it back on.
   var widgetMode = WIDGET_ENABLED && new URLSearchParams(location.search).get('widget') === '1';
@@ -1471,16 +1712,17 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     var root = document.documentElement;
     root.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
     if (theme === 'black') root.setAttribute('data-black', '1'); else root.removeAttribute('data-black');
-    var tv = $('themeVal'); if (tv) tv.textContent = THEME_NAME[theme];
-    var tb = $('themeBtn'); if (tb) tb.setAttribute('aria-label', 'Theme: ' + THEME_NAME[theme] + '. Tap to change');
+    Array.prototype.forEach.call(document.querySelectorAll('#themeOpts [data-th]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-th') === theme)); });
     var meta = $('themeMeta'); if (meta) meta.setAttribute('content', theme === 'black' ? '#000000' : theme === 'dark' ? '#111722' : '#DDE6F5');
   }
   var currentTheme = localStorage.getItem('akib-calendar-theme') || 'light';
   if (THEMES.indexOf(currentTheme) < 0) currentTheme = 'light';
   applyTheme(currentTheme);
-  $('themeBtn').addEventListener('click', function(){
-    currentTheme = THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length];
-    localStorage.setItem('akib-calendar-theme', currentTheme); applyTheme(currentTheme);
+  $('themeOpts').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-th]'); if (!b) return;
+    currentTheme = b.getAttribute('data-th');
+    try { localStorage.setItem('akib-calendar-theme', currentTheme); } catch (e) {}
+    applyTheme(currentTheme);
   });
   $('widgetLabel').textContent = widgetMode ? 'Full calendar' : 'Widget view';
   $('widgetBtn').addEventListener('click', function(){
@@ -1551,14 +1793,14 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   function evHtml(e) {
     var t = typeOf(e.type);
     var meta = [fmtClock(e.time), e.course ? cname(e.course) : ''].filter(Boolean).join(', ');
-    return '<div class="ev' + (e.done ? ' done' : '') + (e._g ? ' shared' : '') + '" style="--c:' + t.color + '">' +
+    return '<div class="ev' + (e.done ? ' done' : '') + (e._g ? ' shared' : '') + '" style="--c:' + t.color + '">' + (e._g ? dotHtml(entriesForEvent(e.id)) : '') +
       '<button class="tick" data-tick="' + e.id + '" aria-pressed="' + (!!e.done) + '" aria-label="' + (e.done ? 'Mark as not done' : 'Mark as done') + '">' + (e.done ? '&#10003;' : '') + '</button>' +
       '<button class="evb" data-edit="' + e.id + '"' + (e.note ? ' title="' + esc(e.note) + '"' : '') + '>' +
       '<span class="ty">' + esc(t.label) + '</span><span class="ttl">' + esc(e.title) + '</span>' +
       (meta ? '<span class="mt">' + esc(meta) + '</span>' : '') + '</button></div>';
   }
   function clsHtml(c, live) {
-    return '<div class="cls' + (live ? ' live' : '') + '" style="--c:' + COURSE_COLOR[c.code] + '">' +
+    return '<div class="cls' + (live ? ' live' : '') + '" style="--c:' + COURSE_COLOR[c.code] + '">' + dotHtml(entriesForClass(c.id.slice(0, 10), c)) +
       '<div class="t">' + fmtTime(c.start) + '\u2013' + fmtTime(c.end) + '</div>' +
       '<div class="c">' + chtml(c.code) + '</div>' +
       '<div class="p">' + c.teacher + ', Room ' + ROOM + '</div>' +
@@ -1639,7 +1881,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     var vacation = isVacation(k);
     var cls = state.showClasses ? classesFor(d) : [];
     var html = '<section class="day' + (k === today ? ' today' : '') + (single ? ' single' : '') + '" aria-label="' + DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] + '">' +
-      '<header class="day-h"><span class="nm">' + DAYS[d.getDay()] + '</span><span class="dt">' + d.getDate() + ' ' + MON[d.getMonth()] + '</span></header>' +
+      '<header class="day-h"><span class="nm">' + DAYS[d.getDay()] + '</span><span class="dt">' + d.getDate() + ' ' + MON[d.getMonth()] + '</span>' + dotHtml(entriesForDay(k)) + '</header>' +
       '<div class="day-b">';
     if (vacation) html += '<div class="vacation-banner' + (k < today ? ' past' : '') + '">Vacation</div>';
     var pv = state.showClasses && state.panels && state.panels.period && !vacation && k >= ROUTINE_START && ((ROUTINE[d.getDay()] || []).length || cls.length);
@@ -1838,6 +2080,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
       $('board').innerHTML = renderMonth(now);
     }
     renderSide(now);
+    paintGFab();
   }
 
   /* ---------- add / edit dialog ---------- */
@@ -1855,7 +2098,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     var e = null, eG = false;
     if (opts.id) {
       e = state.events.filter(function (x) { return x.id === opts.id; })[0] || null;
-      if (!e) { e = (G.events || []).filter(function (x) { return x.id === opts.id; })[0] || null; eG = !!e; }
+      if (!e) { e = (GE.events || []).filter(function (x) { return x.id === opts.id; })[0] || null; eG = !!e; }
     }
     if (eG && !isAdmin) { toast('Added by the class admin. You can still tick it as done.'); return; }
     editingId = e ? e.id : null; editingG = eG;
@@ -1945,6 +2188,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
   function onBoardClick(ev) {
     var t = ev.target;
     if (!t || typeof t.closest !== 'function') return;
+    if (t.closest('[data-gdot]')) return;
     var menuToggle = t.closest('[data-class-menu-toggle]');
     if (menuToggle) {
       ev.preventDefault();
@@ -2010,7 +2254,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     var tick = t.closest('[data-tick]');
     if (tick) {
       var tid = tick.getAttribute('data-tick');
-      if (!state.events.some(function (e) { return e.id === tid; }) && (G.events || []).some(function (e) { return e.id === tid; })) {
+      if (!state.events.some(function (e) { return e.id === tid; }) && (GE.events || []).some(function (e) { return e.id === tid; })) {
         state.gDone = state.gDone || {};
         if (state.gDone[tid]) delete state.gDone[tid]; else state.gDone[tid] = true;
       } else {
@@ -2068,6 +2312,28 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     });
   });
   $('undoBtn').addEventListener('click', undoLast);
+  document.addEventListener('click', function (ev) {
+    var d = ev.target && ev.target.closest ? ev.target.closest('[data-gdot]') : null;
+    if (!d) return;
+    ev.preventDefault(); ev.stopPropagation();
+    gOpen(d.getAttribute('data-gdot').split(','));
+  }, true);
+  $('gFab').addEventListener('click', function () { gOpen(null); });
+  $('gClose').addEventListener('click', function () { $('gDialog').close(); });
+  $('gDialog').addEventListener('click', function (ev) { if (ev.target === $('gDialog')) $('gDialog').close(); });
+  $('gList').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-gact]'); if (!b) return;
+    var e = gLog().filter(function (x) { return x.id === b.getAttribute('data-gid'); })[0]; if (!e) return;
+    var act = b.getAttribute('data-gact');
+    e.status = act === 'back' ? 'reverted' : 'seen';
+    gAfter(act === 'back' ? 'Went back to your previous version.' : act === 'use' ? 'Using the updated version.' : 'Sign turned off.');
+  });
+  $('gBulk').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-gbulk]'); if (!b) return;
+    if (b.getAttribute('data-gbulk') === 'off') gLog().forEach(function (e) { if (e.status === 'new') e.status = 'seen'; });
+    else state.gLog = gLog().filter(function (e) { return e.status !== 'seen'; });
+    gAfter('Done.');
+  });
   document.addEventListener('keydown', function (ev) {
     if (!isAdmin || !(ev.ctrlKey || ev.metaKey) || ev.shiftKey || (ev.key || '').toLowerCase() !== 'z') return;
     var t = ev.target, tag = t && t.tagName ? t.tagName.toLowerCase() : '';
@@ -2334,7 +2600,7 @@ if(document.readyState==='complete')done();else window.addEventListener('load',d
     var ncfg = {start: $('rStart').value || ROUTINE_START, room: $('rRoom').value.trim() || ROOM, periods: periods, routine: routine};
     var toAll = isAdmin && scope === 'all';
     if (toAll) { G.cfg = JSON.stringify(ncfg); applyCfg(ncfg, false); gSave(); }
-    else { var baseCfg = JSON.parse(G.cfg || JSON.stringify(DEFAULT_CFG)); applyCfg(ncfg, !sameCfg(ncfg, baseCfg)); }
+    else { var baseCfg = JSON.parse(GE.cfg || JSON.stringify(DEFAULT_CFG)); applyCfg(ncfg, !sameCfg(ncfg, baseCfg)); }
     fillCourses(); save(); rdlg.close(); render(); toast(toAll ? 'Routine updated for everyone.' : 'Routine updated.');
   });
 
